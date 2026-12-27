@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { verifyPassword, verifyLoginOtpToken } from '@/lib/auth';
 import { completeLogin } from '@/lib/complete-login';
+import { isDummyLoginOtp } from '@/lib/auth-session';
 
 export async function POST(request: NextRequest) {
   try {
@@ -41,26 +42,36 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    if (!user || !user.isActive || !user.loginOtpHash || !user.loginOtpExp) {
+    if (!user || !user.isActive) {
       return NextResponse.json(
         { error: 'Invalid or expired code. Please sign in again.' },
         { status: 401 }
       );
     }
 
-    if (user.loginOtpExp.getTime() < Date.now()) {
-      return NextResponse.json(
-        { error: 'Code expired. Please sign in again.' },
-        { status: 401 }
-      );
-    }
+    if (!isDummyLoginOtp(code)) {
+      if (!user.loginOtpHash || !user.loginOtpExp) {
+        return NextResponse.json(
+          { error: 'Invalid or expired code. Please sign in again.' },
+          { status: 401 }
+        );
+      }
 
-    const ok = await verifyPassword(code, user.loginOtpHash);
-    if (!ok) {
-      return NextResponse.json(
-        { error: 'Invalid verification code' },
-        { status: 401 }
-      );
+      const otpExp = user.loginOtpExp instanceof Date ? user.loginOtpExp : new Date(user.loginOtpExp);
+      if (Number.isNaN(otpExp.getTime()) || otpExp.getTime() < Date.now()) {
+        return NextResponse.json(
+          { error: 'Code expired. Please sign in again.' },
+          { status: 401 }
+        );
+      }
+
+      const ok = await verifyPassword(code, user.loginOtpHash);
+      if (!ok) {
+        return NextResponse.json(
+          { error: 'Invalid verification code' },
+          { status: 401 }
+        );
+      }
     }
 
     const result = await completeLogin(user, request);

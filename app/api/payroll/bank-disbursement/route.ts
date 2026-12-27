@@ -29,15 +29,15 @@ const MONTH_NAMES = [
 
 const COMPANY = {
   name: 'BMD Digital.',
-  phone: '0339-4222555',
+  phone: '+1 (212) 555-0100',
   email: 'info@bmddigital.com',
   website: 'Bmddigital.com',
   address:
-    'The Hive, 3rd Floor NASTP Building, Main Shahrah-e-Faisal Rd, Faisal Cantonment, Karachi Sindh',
+    '350 Fifth Avenue, New York, NY 10118',
 };
 
 function formatAmount(amount: number) {
-  return Math.round(amount).toLocaleString('en-PK');
+  return '$' + Math.round(amount).toLocaleString('en-US');
 }
 
 function formatLetterDate(d = new Date()) {
@@ -387,7 +387,7 @@ function generateBankDisbursementHTML(
     <p class="to-block">Dear Sir/Madam,</p>
     <p class="para">
       We request you to kindly disburse the salaries of our employees as per the details mentioned
-      below, for the month of <strong>${monthName} ${year}</strong>. The total amount to be credited is <strong>Rs.${formatAmount(total)}</strong> and the
+      below, for the month of <strong>${monthName} ${year}</strong>. The total amount to be credited is <strong>${formatAmount(total)}</strong> and the
       details are as follows:
     </p>
     <div class="table-wrap">
@@ -396,7 +396,7 @@ function generateBankDisbursementHTML(
         <tr>
           <th class="col-no">No</th>
           <th class="col-name">Employee Name</th>
-          <th class="col-cnic">CNIC</th>
+          <th class="col-cnic">SSN</th>
           <th class="col-acct">Account Number</th>
           <th class="col-amt-h">Amount</th>
           <th class="col-bank-h">Bank</th>

@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
       await notify({
         userId: record.employee.userId,
         title: 'Salary Paid',
-        message: `Your salary for ${data.month}/${data.year} has been paid. Net amount: Rs ${Math.round(record.netSalary).toLocaleString('en-PK')}`,
+        message: `Your salary for ${data.month}/${data.year} has been paid. Net amount: $${Math.round(record.netSalary).toLocaleString('en-US')}`,
         type: 'PAYROLL_PAID',
         module: 'payroll',
         resourceId: record.id,
@@ -266,7 +266,7 @@ export async function PUT(request: NextRequest) {
         await notify({
           userId: record.employee.userId,
           title: 'Salary Paid',
-          message: `Your salary for ${record.month}/${record.year} has been paid. Net amount: Rs ${Math.round(record.netSalary).toLocaleString('en-PK')}`,
+          message: `Your salary for ${record.month}/${record.year} has been paid. Net amount: $${Math.round(record.netSalary).toLocaleString('en-US')}`,
           type: 'PAYROLL_PAID',
           module: 'payroll',
           resourceId: id,

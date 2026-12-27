@@ -95,7 +95,7 @@ const emptyForm = (month: number, year: number) => ({
   status: 'DRAFT',
 });
 
-const formatPKR = (amount: number) => 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+const formatPKR = (amount: number) => '$' + Math.round(amount).toLocaleString('en-US');
 
 function fieldsFromSalaryProfile(s: NonNullable<EmployeeOption['salary']>) {
   return {
@@ -374,7 +374,7 @@ export default function ManualPayrollModal({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {numInput('Income tax (TDS)', 'tds')}
             {numInput('PF', 'pf')}
-            {numInput('EOBI', 'esi')}
+            {numInput('Social Security', 'esi')}
             {numInput('Prof. tax', 'professionalTax')}
             {numInput('Late ded.', 'lateDeduction')}
             {numInput('Absent ded.', 'absentDeduction')}

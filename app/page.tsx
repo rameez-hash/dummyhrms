@@ -160,7 +160,7 @@ export default function LoginPage() {
                   <p className="text-xs font-medium uppercase tracking-[0.18em] text-emerald-700">Employee sign-in</p>
                   <h2 className="mt-1.5 text-[1.9rem] font-medium tracking-tight text-neutral-900 sm:text-[2.15rem]">Dummy HRMS</h2>
                   <p className="mt-1.5 text-[15px] font-light text-neutral-500">
-                    {otpToken ? 'Enter the 6-digit code sent to your email' : 'Use your company email and password'}
+                    {otpToken ? 'Enter the dummy verification code 123456' : 'Admin: admin@bmddgital.com / admin123. User: roger@bmddgital.com / roger123'}
                   </p>
 
                   {error && (
@@ -179,7 +179,7 @@ export default function LoginPage() {
                         autoComplete="one-time-code"
                         value={otpCode}
                         onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                        placeholder="000000"
+                        placeholder="123456"
                         required
                         className="h-12 w-full rounded-xl border border-neutral-200 bg-white px-4 text-center text-[20px] tracking-[0.4em] text-neutral-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15"
                       />
@@ -222,7 +222,7 @@ export default function LoginPage() {
                           type="text"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@bmddigital.com"
+                          placeholder="admin@bmddgital.com"
                           required
                           autoComplete="username"
                           autoCapitalize="none"
@@ -328,7 +328,7 @@ export default function LoginPage() {
                         type="email"
                         value={forgotEmail}
                         onChange={(e) => setForgotEmail(e.target.value)}
-                        placeholder="you@bmddigital.com"
+                        placeholder="admin@bmddgital.com"
                         required
                         autoFocus
                         autoComplete="email"

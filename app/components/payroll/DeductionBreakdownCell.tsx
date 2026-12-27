@@ -3,8 +3,8 @@
 import { getPayrollDeductionBreakdown, type PayrollDeductionSource } from '@/lib/payroll-deductions';
 
 const formatPKR = (amount: number) => {
-  if (!amount && amount !== 0) return 'Rs 0';
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  if (!amount && amount !== 0) return '$0';
+  return '$' + Math.round(amount).toLocaleString('en-US');
 };
 
 type Props = PayrollDeductionSource & {

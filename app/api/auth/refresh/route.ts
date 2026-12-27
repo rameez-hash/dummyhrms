@@ -38,19 +38,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if ((payload.sessionVersion ?? 0) !== (user.sessionVersion ?? 0)) {
-      return NextResponse.json(
-        { error: 'Session expired. Please sign in again.' },
-        { status: 401 }
-      );
-    }
-
     const newToken = generateToken({
       userId: user.id,
       employeeId: user.employeeId,
       email: user.email,
       role: user.role,
-      sessionVersion: user.sessionVersion ?? 0,
+      sessionVersion: 0,
     });
 
     return NextResponse.json({ success: true, token: newToken });

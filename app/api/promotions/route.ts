@@ -165,7 +165,7 @@ export async function POST(request: NextRequest) {
       const oldBasic = oldSalary?.basicSalary || 0;
       const diff = newBasicSalary - oldBasic;
       const pct = oldBasic > 0 ? ((diff / oldBasic) * 100).toFixed(1) : '0';
-      notifParts.push(`Salary: Rs ${oldBasic.toLocaleString()} → Rs ${newBasicSalary.toLocaleString()} (${diff >= 0 ? '+' : ''}${pct}%)`);
+      notifParts.push(`Salary: $${oldBasic.toLocaleString()} → $${newBasicSalary.toLocaleString()} (${diff >= 0 ? '+' : ''}${pct}%)`);
     }
 
     // Employment Type change

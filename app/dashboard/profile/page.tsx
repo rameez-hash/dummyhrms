@@ -90,29 +90,22 @@ export default function ProfilePage() {
   });
   const [emergencyContacts, setEmergencyContacts] = useState<EmergencyContact[]>([]);
 
-  const PAKISTAN_BANKS = [
-    'Allied Bank Limited (ABL)',
-    'Askari Bank Limited',
-    'Bank Alfalah Limited',
-    'Bank Al-Habib Limited',
-    'Bank of Punjab (BOP)',
-    'Faysal Bank Limited',
-    'Habib Bank Limited (HBL)',
-    'Habib Metropolitan Bank',
-    'JS Bank Limited',
-    'MCB Bank Limited',
-    'Meezan Bank Limited',
-    'National Bank of Pakistan (NBP)',
-    'Silk Bank Limited',
-    'Soneri Bank Limited',
-    'Standard Chartered Pakistan',
-    'Summit Bank Limited',
-    'United Bank Limited (UBL)',
-    'Zarai Taraqiati Bank Limited',
-    'Easypaisa (Telenor Microfinance Bank)',
-    'JazzCash (Mobilink Microfinance Bank)',
-    'SadaPay',
-    'NayaPay',
+  const US_BANKS = [
+    'Chase',
+    'Bank of America',
+    'Wells Fargo',
+    'Citibank',
+    'U.S. Bank',
+    'PNC Bank',
+    'Capital One',
+    'TD Bank',
+    'Truist',
+    'Goldman Sachs Bank',
+    'American Express National Bank',
+    'Fifth Third Bank',
+    'Citizens Bank',
+    'Regions Bank',
+    'KeyBank',
   ];
   const [passwordData, setPasswordData] = useState({
     currentPassword: '',
@@ -450,18 +443,18 @@ export default function ProfilePage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input label="Email" value={profile.email} disabled />
-                  <Input label="Phone" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+92 XXX XXXXXXX" />
+                  <Input label="Phone" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+1 (212) 555-0100" />
                 </div>
                 <Input
-                  label="CNIC / NIC"
+                  label="SSN"
                   value={formData.panNumber}
                   onChange={(e) => setFormData({ ...formData, panNumber: formatCnicInput(e.target.value) })}
-                  placeholder="XXXXX-XXXXXXX-X"
+                  placeholder="XXX-XX-XXXX"
                 />
                 <Input label="Address" value={formData.address} onChange={(e) => setFormData({ ...formData, address: e.target.value })} placeholder="Street address" />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input label="City" value={formData.city} onChange={(e) => setFormData({ ...formData, city: e.target.value })} />
-                  <Input label="State / Province" value={formData.state} onChange={(e) => setFormData({ ...formData, state: e.target.value })} />
+                  <Input label="State" value={formData.state} onChange={(e) => setFormData({ ...formData, state: e.target.value })} />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input label="Country" value={formData.country} onChange={(e) => setFormData({ ...formData, country: e.target.value })} />
@@ -485,7 +478,7 @@ export default function ProfilePage() {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                           <Input label="Name" value={contact.name} onChange={(e) => { const updated = [...emergencyContacts]; updated[index] = { ...updated[index], name: e.target.value }; setEmergencyContacts(updated); }} placeholder="Contact name" />
-                          <Input label="Phone" value={contact.phone} onChange={(e) => { const updated = [...emergencyContacts]; updated[index] = { ...updated[index], phone: e.target.value }; setEmergencyContacts(updated); }} placeholder="+92 XXX XXXXXXX" />
+                          <Input label="Phone" value={contact.phone} onChange={(e) => { const updated = [...emergencyContacts]; updated[index] = { ...updated[index], phone: e.target.value }; setEmergencyContacts(updated); }} placeholder="+1 (212) 555-0100" />
                           <Input label="Relationship" value={contact.relationship} onChange={(e) => { const updated = [...emergencyContacts]; updated[index] = { ...updated[index], relationship: e.target.value }; setEmergencyContacts(updated); }} placeholder="e.g., Father, Mother" />
                         </div>
                       </div>
@@ -498,7 +491,7 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                {/* ── Bank Details (Pakistan) ── */}
+                {/* ── Bank Details ── */}
                 <div className="border-t border-slate-100 pt-5 mt-5">
                   <h4 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center"><svg className="w-3.5 h-3.5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21" /></svg></div>
@@ -510,11 +503,11 @@ export default function ProfilePage() {
                       <select value={formData.bankName} onChange={(e) => setFormData({ ...formData, bankName: e.target.value })}
                         className="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white">
                         <option value="">Select Bank</option>
-                        {PAKISTAN_BANKS.map(bank => <option key={bank} value={bank}>{bank}</option>)}
+                        {US_BANKS.map(bank => <option key={bank} value={bank}>{bank}</option>)}
                       </select>
                     </div>
                     <Input label="Account Number" value={formData.bankAccountNumber} onChange={(e) => setFormData({ ...formData, bankAccountNumber: e.target.value })} placeholder="Enter account number" />
-                    <Input label="IBAN" value={formData.ifscCode} onChange={(e) => setFormData({ ...formData, ifscCode: e.target.value.toUpperCase() })} placeholder="PK00XXXX0000000000000000" />
+                    <Input label="Routing Number" value={formData.ifscCode} onChange={(e) => setFormData({ ...formData, ifscCode: e.target.value.toUpperCase() })} placeholder="021000021" />
                     <Input label="Branch Address" value={formData.branchAddress} onChange={(e) => setFormData({ ...formData, branchAddress: e.target.value })} placeholder="Branch name / address" />
                   </div>
                 </div>
@@ -540,7 +533,7 @@ export default function ProfilePage() {
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>} label="Date of Birth" value={formatDate(profile.dateOfBirth)} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>} label="Gender" value={formatGender(profile.gender)} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>} label="Marital Status" value={formatMarital(profile.maritalStatus)} />
-                  <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" /></svg>} label="CNIC Number" value={formatCnic(profile.panNumber, '—')} />
+                  <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" /></svg>} label="SSN" value={formatCnic(profile.panNumber, '—')} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} label="Nationality" value={profile.nationality || '—'} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>} label="Blood Group" value={profile.bloodGroup || '—'} />
                 </div>
@@ -555,7 +548,7 @@ export default function ProfilePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
                   <InfoItem className="md:col-span-2 xl:col-span-3" icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>} label="Address" value={profile.address || '—'} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>} label="City" value={profile.city || '—'} />
-                  <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>} label="State / Province" value={profile.state || '—'} />
+                  <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>} label="State" value={profile.state || '—'} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} label="Country" value={profile.country || '—'} />
                 </div>
               </div>
@@ -594,7 +587,7 @@ export default function ProfilePage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>} label="Bank Name" value={profile.bankName || '—'} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>} label="Account Number" value={profile.bankAccountNumber || '—'} />
-                  <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" /></svg>} label="IBAN" value={profile.ifscCode || '—'} />
+                  <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" /></svg>} label="Routing Number" value={profile.ifscCode || '—'} />
                   <InfoItem icon={<svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>} label="Branch Address" value={profile.branchAddress || '—'} />
                 </div>
               </div>
@@ -637,20 +630,20 @@ export default function ProfilePage() {
                       <p className="text-sm font-medium text-emerald-100">Net Monthly Salary</p>
                       <p className="text-xs text-white/60 mt-0.5">After all deductions</p>
                     </div>
-                    <p className="font-bold text-4xl tracking-tight">Rs {profile.salary.netSalary.toLocaleString()}</p>
+                    <p className="font-bold text-4xl tracking-tight">${profile.salary.netSalary.toLocaleString()}</p>
                   </div>
                   <div className="grid grid-cols-3 gap-4 mt-5 pt-5 border-t border-white/20">
                     <div className="text-center">
                       <p className="text-xs text-white/60">Annual Gross</p>
-                      <p className="font-bold text-lg mt-0.5">Rs {(profile.salary.grossSalary * 12).toLocaleString()}</p>
+                      <p className="font-bold text-lg mt-0.5">${(profile.salary.grossSalary * 12).toLocaleString()}</p>
                     </div>
                     <div className="text-center">
                       <p className="text-xs text-white/60">Annual Deductions</p>
-                      <p className="font-bold text-lg mt-0.5 text-rose-200">Rs {(totalDeductions * 12).toLocaleString()}</p>
+                      <p className="font-bold text-lg mt-0.5 text-rose-200">${(totalDeductions * 12).toLocaleString()}</p>
                     </div>
                     <div className="text-center">
                       <p className="text-xs text-white/60">Annual Net</p>
-                      <p className="font-bold text-lg mt-0.5">Rs {(profile.salary.netSalary * 12).toLocaleString()}</p>
+                      <p className="font-bold text-lg mt-0.5">${(profile.salary.netSalary * 12).toLocaleString()}</p>
                     </div>
                   </div>
                 </div>
@@ -666,16 +659,16 @@ export default function ProfilePage() {
                   <div className="space-y-1">
                     <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors">
                       <span className="text-slate-600">Basic Salary</span>
-                      <span className="font-medium text-slate-800">Rs {profile.salary.basicSalary.toLocaleString()}</span>
+                      <span className="font-medium text-slate-800">${profile.salary.basicSalary.toLocaleString()}</span>
                     </div>
-                    {profile.salary.hra > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">HRA</span><span className="font-medium text-slate-800">Rs {profile.salary.hra.toLocaleString()}</span></div>}
-                    {profile.salary.da > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Dearness Allowance</span><span className="font-medium text-slate-800">Rs {profile.salary.da.toLocaleString()}</span></div>}
-                    {profile.salary.ta > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Transport Allowance</span><span className="font-medium text-slate-800">Rs {profile.salary.ta.toLocaleString()}</span></div>}
-                    {profile.salary.medicalAllowance > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Medical Allowance</span><span className="font-medium text-slate-800">Rs {profile.salary.medicalAllowance.toLocaleString()}</span></div>}
-                    {profile.salary.otherAllowances > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Other Allowances</span><span className="font-medium text-slate-800">Rs {profile.salary.otherAllowances.toLocaleString()}</span></div>}
+                    {profile.salary.hra > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">HRA</span><span className="font-medium text-slate-800">${profile.salary.hra.toLocaleString()}</span></div>}
+                    {profile.salary.da > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Cost of Living Allowance</span><span className="font-medium text-slate-800">${profile.salary.da.toLocaleString()}</span></div>}
+                    {profile.salary.ta > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Transport Allowance</span><span className="font-medium text-slate-800">${profile.salary.ta.toLocaleString()}</span></div>}
+                    {profile.salary.medicalAllowance > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Medical Allowance</span><span className="font-medium text-slate-800">${profile.salary.medicalAllowance.toLocaleString()}</span></div>}
+                    {profile.salary.otherAllowances > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Other Allowances</span><span className="font-medium text-slate-800">${profile.salary.otherAllowances.toLocaleString()}</span></div>}
                     <div className="flex justify-between pt-3 mt-2 font-semibold bg-emerald-50 p-3 rounded-xl border border-emerald-100">
                       <span className="text-emerald-800">Gross Salary</span>
-                      <span className="text-emerald-600">Rs {profile.salary.grossSalary.toLocaleString()}</span>
+                      <span className="text-emerald-600">${profile.salary.grossSalary.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
@@ -687,16 +680,16 @@ export default function ProfilePage() {
                     Deductions
                   </h3>
                   <div className="space-y-1">
-                    {profile.salary.tds > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Income Tax (FBR)</span><span className="font-medium text-rose-600">- Rs {profile.salary.tds.toLocaleString()}</span></div>}
-                    {profile.salary.pf > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Provident Fund (PF)</span><span className="font-medium text-rose-600">- Rs {profile.salary.pf.toLocaleString()}</span></div>}
-                    {profile.salary.esi > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">ESI</span><span className="font-medium text-rose-600">- Rs {profile.salary.esi.toLocaleString()}</span></div>}
-                    {profile.salary.professionalTax > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Professional Tax</span><span className="font-medium text-rose-600">- Rs {profile.salary.professionalTax.toLocaleString()}</span></div>}
-                    {profile.salary.otherDeductions > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Other Deductions</span><span className="font-medium text-rose-600">- Rs {profile.salary.otherDeductions.toLocaleString()}</span></div>}
+                    {profile.salary.tds > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Federal Income Tax</span><span className="font-medium text-rose-600">- ${profile.salary.tds.toLocaleString()}</span></div>}
+                    {profile.salary.pf > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">401(k)</span><span className="font-medium text-rose-600">- ${profile.salary.pf.toLocaleString()}</span></div>}
+                    {profile.salary.esi > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Social Security</span><span className="font-medium text-rose-600">- ${profile.salary.esi.toLocaleString()}</span></div>}
+                    {profile.salary.professionalTax > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">State Tax</span><span className="font-medium text-rose-600">- ${profile.salary.professionalTax.toLocaleString()}</span></div>}
+                    {profile.salary.otherDeductions > 0 && <div className="flex justify-between text-sm py-2.5 px-3 rounded-lg hover:bg-slate-50 transition-colors"><span className="text-slate-600">Other Deductions</span><span className="font-medium text-rose-600">- ${profile.salary.otherDeductions.toLocaleString()}</span></div>}
                     {totalDeductions === 0 && <p className="text-sm text-slate-400 text-center py-6">No deductions</p>}
                     {totalDeductions > 0 && (
                       <div className="flex justify-between pt-3 mt-2 font-semibold bg-rose-50 p-3 rounded-xl border border-rose-100">
                         <span className="text-rose-800">Total Deductions</span>
-                        <span className="text-rose-600">- Rs {totalDeductions.toLocaleString()}</span>
+                        <span className="text-rose-600">- ${totalDeductions.toLocaleString()}</span>
                       </div>
                     )}
                   </div>
@@ -710,7 +703,7 @@ export default function ProfilePage() {
                 </div>
                 <div className="text-sm text-blue-800">
                   <p className="font-semibold mb-1">Tax Calculation</p>
-                  <p className="text-xs leading-relaxed text-blue-700">Income Tax is calculated on annual income (monthly × 12) according to Pakistan Income Tax Act 2025-2026. Monthly Tax: <strong>Rs {profile.salary.tds.toLocaleString()}</strong> | Annual Tax: <strong>Rs {(profile.salary.tds * 12).toLocaleString()}</strong></p>
+                  <p className="text-xs leading-relaxed text-blue-700">Income Tax is calculated on annual income (monthly × 12) according to US federal income tax brackets. Monthly Tax: <strong>${profile.salary.tds.toLocaleString()}</strong> | Annual Tax: <strong>${(profile.salary.tds * 12).toLocaleString()}</strong></p>
                 </div>
               </div>
 
@@ -724,8 +717,8 @@ export default function ProfilePage() {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <p className="text-sm font-semibold text-violet-900">Provident Fund</p>
-                      <p className="text-xs text-violet-600">Monthly: Rs {profile.salary.pf.toLocaleString()} (Employee) + Rs {profile.salary.pf.toLocaleString()} (Company)</p>
+                      <p className="text-sm font-semibold text-violet-900">401(k)</p>
+                      <p className="text-xs text-violet-600">Monthly: ${profile.salary.pf.toLocaleString()} (Employee) + ${profile.salary.pf.toLocaleString()} (Company)</p>
                     </div>
                     <a
                       href="/dashboard/provident-fund"
@@ -899,9 +892,9 @@ export default function ProfilePage() {
                             {h.oldBasicSalary != null && h.newBasicSalary != null && (
                               <div className="flex items-center gap-2 flex-wrap">
                                 <span className="text-slate-500">Salary:</span>
-                                <span className="line-through text-slate-400">Rs {h.oldBasicSalary.toLocaleString()}</span>
+                                <span className="line-through text-slate-400">${h.oldBasicSalary.toLocaleString()}</span>
                                 <span className="text-amber-600">→</span>
-                                <span className="font-semibold text-slate-900">Rs {h.newBasicSalary.toLocaleString()}</span>
+                                <span className="font-semibold text-slate-900">${h.newBasicSalary.toLocaleString()}</span>
                                 {h.oldBasicSalary > 0 && (
                                   <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${
                                     h.newBasicSalary >= h.oldBasicSalary ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'

@@ -386,8 +386,8 @@ export default function EmployeeDetailPage() {
   };
 
   const formatCurrency = (amount?: number) => {
-    if (!amount) return 'Rs 0';
-    return `Rs ${amount.toLocaleString('en-PK')}`;
+    if (!amount) return '$0';
+    return `$${amount.toLocaleString('en-US')}`;
   };
 
   const formatFileSize = (bytes: number) => {
@@ -624,7 +624,7 @@ export default function EmployeeDetailPage() {
                 <InfoRow label="Full Name" value={`${employee.firstName} ${employee.lastName}`} />
                 <InfoRow label="Email" value={employee.email} />
                 <InfoRow label="Phone" value={employee.phone || '-'} />
-                <InfoRow label="CNIC / NIC" value={formatCnic(employee.panNumber || employee.bankDetails?.panNumber || '', '-')} />
+                <InfoRow label="SSN" value={formatCnic(employee.panNumber || employee.bankDetails?.panNumber || '', '-')} />
                 <InfoRow label="Date of Birth" value={formatDate(employee.dateOfBirth)} />
                 <InfoRow label="Gender" value={employee.gender || '-'} />
                 <InfoRow label="Address" value={employee.address || '-'} />
@@ -680,7 +680,7 @@ export default function EmployeeDetailPage() {
               <div className="space-y-4">
                 <InfoRow label="Basic Salary" value={formatCurrency(employee.salary?.basicSalary)} isBold />
                 <InfoRow label="HRA" value={formatCurrency(employee.salary?.hra)} />
-                <InfoRow label="Dearness Allowance" value={formatCurrency(employee.salary?.da)} />
+                <InfoRow label="Cost of Living Allowance" value={formatCurrency(employee.salary?.da)} />
                 <InfoRow label="Transport Allowance" value={formatCurrency(employee.salary?.ta)} />
                 <InfoRow label="Medical Allowance" value={formatCurrency(employee.salary?.medicalAllowance)} />
                 <InfoRow label="Other Allowances" value={formatCurrency(employee.salary?.otherAllowances)} />
@@ -695,10 +695,10 @@ export default function EmployeeDetailPage() {
                 <p className="text-xs text-slate-500 mt-1">Income Tax calculated annually and divided by 12</p>
               </CardHeader>
               <div className="space-y-4">
-                <InfoRow label="Provident Fund (PF)" value={formatCurrency(employee.salary?.pf)} />
-                <InfoRow label="ESI" value={formatCurrency(employee.salary?.esi)} />
-                <InfoRow label="Professional Tax" value={formatCurrency(employee.salary?.professionalTax)} />
-                <InfoRow label="Income Tax (FBR)" value={formatCurrency(employee.salary?.tds)} />
+                <InfoRow label="401(k)" value={formatCurrency(employee.salary?.pf)} />
+                <InfoRow label="Social Security" value={formatCurrency(employee.salary?.esi)} />
+                <InfoRow label="State Tax" value={formatCurrency(employee.salary?.professionalTax)} />
+                <InfoRow label="Federal Income Tax" value={formatCurrency(employee.salary?.tds)} />
                 <InfoRow label="Other Deductions" value={formatCurrency(employee.salary?.otherDeductions)} />
                 <div className="border-t border-slate-200 pt-4 mt-4">
                   <InfoRow label="Net Monthly Salary" value={formatCurrency(employee.salary?.netSalary)} isBold isHighlight highlightColor="emerald" />
@@ -713,9 +713,9 @@ export default function EmployeeDetailPage() {
             <CardHeader><CardTitle>Bank Account Details</CardTitle></CardHeader>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <InfoRow label="Bank Name" value={employee.bankDetails?.bankName || employee.bankName || '-'} />
-              <InfoRow label="CNIC / NIC" value={formatCnic(employee.panNumber || employee.bankDetails?.panNumber || '', '-')} />
+              <InfoRow label="SSN" value={formatCnic(employee.panNumber || employee.bankDetails?.panNumber || '', '-')} />
               <InfoRow label="Account Number" value={employee.bankDetails?.bankAccountNumber || employee.bankAccountNumber || '-'} />
-              <InfoRow label="IBAN" value={employee.bankDetails?.ifscCode || employee.ifscCode || '-'} />
+              <InfoRow label="Routing Number" value={employee.bankDetails?.ifscCode || employee.ifscCode || '-'} />
               <InfoRow label="Branch Address" value={employee.branchAddress || '-'} />
             </div>
           </Card>
@@ -1025,9 +1025,9 @@ export default function EmployeeDetailPage() {
                               {h.oldBasicSalary != null && h.newBasicSalary != null && (
                                 <div className="flex items-center gap-2 flex-wrap">
                                   <span className="text-slate-500">Salary:</span>
-                                  <span className="line-through text-slate-400">Rs {h.oldBasicSalary.toLocaleString()}</span>
+                                  <span className="line-through text-slate-400">${h.oldBasicSalary.toLocaleString()}</span>
                                   <span className="text-amber-600">→</span>
-                                  <span className="font-semibold text-slate-900">Rs {h.newBasicSalary.toLocaleString()}</span>
+                                  <span className="font-semibold text-slate-900">${h.newBasicSalary.toLocaleString()}</span>
                                   {h.oldBasicSalary > 0 && (
                                     <span className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${
                                       h.newBasicSalary >= h.oldBasicSalary ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-700'

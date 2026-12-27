@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, '..');
 const passwordHash = bcrypt.hashSync('admin123', 10);
+const rogerPasswordHash = bcrypt.hashSync('roger123', 10);
 const now = '2026-12-27T12:00:00.000Z';
 
 const firstNamesM = ['James','John','Robert','Michael','William','David','Richard','Joseph','Thomas','Charles','Christopher','Daniel','Matthew','Anthony','Mark','Donald','Steven','Paul','Andrew','Joshua','Kenneth','Kevin','Brian','George','Timothy','Ronald','Edward','Jason','Jeffrey','Ryan','Jacob','Gary','Nicholas','Eric','Jonathan','Stephen','Larry','Justin','Scott','Brandon','Benjamin','Samuel','Gregory','Frank','Alexander','Raymond','Patrick','Jack','Dennis','Jerry'];
@@ -105,11 +106,11 @@ const attendance = [];
 const leaveRequests = [];
 const payrollRecords = [];
 
-function addPerson({ id, code, email, role, appRoleId, firstName, lastName, gender, deptId, designation, managerId, cityIdx, salaryBase, joining, dob }) {
+function addPerson({ id, code, email, role, appRoleId, firstName, lastName, gender, deptId, designation, managerId, cityIdx, salaryBase, joining, dob, password }) {
   const city = cities[cityIdx % cities.length];
   const userId = `user-${id}`;
   users.push({
-    id: userId, employeeId: code, email, password: passwordHash, role, isActive: true,
+    id: userId, employeeId: code, email, password: password || passwordHash, role, isActive: true,
     lastLogin: null, resetToken: null, resetTokenExp: null, sessionVersion: 0,
     loginOtpHash: null, loginOtpExp: null, createdAt: now, updatedAt: now,
   });
@@ -165,7 +166,7 @@ function addPerson({ id, code, email, role, appRoleId, firstName, lastName, gend
 }
 
 addPerson({
-  id: 'emp-admin', code: 'ADM-001', email: 'admin@dummyhrms.com', role: 'ADMIN', appRoleId: 'role-admin',
+  id: 'emp-admin', code: 'ADM-001', email: 'admin@bmddgital.com', role: 'ADMIN', appRoleId: 'role-admin',
   firstName: 'James', lastName: 'Carter', gender: 'MALE', deptId: 'dept-exec', designation: 'Chief Executive Officer',
   managerId: null, cityIdx: 0, salaryBase: 18500, joining: isoDate(2019,1,15), dob: isoDate(1982,4,12),
 });
@@ -210,49 +211,261 @@ while (employees.filter((e) => e.employeeCode !== 'ADM-001').length < 200) {
   });
 }
 
+const rogerUser = users.find((u) => u.employeeId === 'US-200');
+const rogerEmp = employees.find((e) => e.employeeCode === 'US-200');
+if (rogerUser && rogerEmp) {
+  rogerUser.email = 'roger@bmddgital.com';
+  rogerUser.password = rogerPasswordHash;
+  rogerUser.role = 'EMPLOYEE';
+  rogerEmp.firstName = 'Roger';
+  rogerEmp.lastName = 'Miller';
+  rogerEmp.email = 'roger@bmddgital.com';
+  rogerEmp.designation = 'Software Engineer';
+  rogerEmp.gender = 'MALE';
+}
+
 const staff = employees.filter((e) => e.employeeCode !== 'ADM-001');
-const weekdays = ['2026-12-15','2026-12-16','2026-12-17','2026-12-18','2026-12-21','2026-12-22','2026-12-23','2026-12-24'];
-let att = 1;
-for (const emp of staff) {
-  for (const day of weekdays) {
-    const late = att % 11 === 0;
-    attendance.push({
-      id: `att-${att}`, employeeId: emp.id, date: `${day}T00:00:00.000Z`,
-      checkIn: `${day}T${late ? '09:22' : '08:56'}:00.000Z`,
-      checkOut: `${day}T18:04:00.000Z`,
-      status: 'PRESENT', isLate: late, lateMinutes: late ? 22 : 0, workHours: 8.1, overtime: 0,
-      notes: null, workLocation: 'OFFICE', checkInLatitude: 40.7128, checkInLongitude: -74.006,
-      shiftName: 'General Shift', shiftStartTime: '09:00', shiftEndTime: '18:00', shiftBreakDuration: 60,
-      shiftGraceTime: 15, shiftStandardWorkHours: 9, shiftWorkDays: [1,2,3,4,5], checkoutMissing: false,
-      modifiedById: null, modifiedAt: null, modifyReason: null, createdAt: now, updatedAt: now,
-    });
-    att += 1;
-  }
-}
-
-leaveRequests.push(
-  { id: 'lv-1', employeeId: staff[12].id, leaveTypeId: 'lt-pto', startDate: isoDate(2026,12,29), endDate: isoDate(2026,12,31), totalDays: 3, reason: 'Family trip', status: 'PENDING', approvedById: null, approvedAt: null, rejectionReason: null, createdAt: now, updatedAt: now },
-  { id: 'lv-2', employeeId: staff[20].id, leaveTypeId: 'lt-sick', startDate: isoDate(2026,12,10), endDate: isoDate(2026,12,10), totalDays: 1, reason: 'Medical appointment', status: 'APPROVED', approvedById: managerIds['dept-hr'], approvedAt: now, rejectionReason: null, createdAt: now, updatedAt: now },
-);
-
-for (const emp of staff) {
-  const sal = salaries.find((s) => s.employeeId === emp.id);
-  payrollRecords.push({
-    id: `pay-${emp.id}`, employeeId: emp.id, month: 11, year: 2026,
-    basicSalary: sal.basicSalary, hra: sal.hra, da: 0, ta: sal.ta, medicalAllowance: sal.medicalAllowance,
-    otherAllowances: 0, overtime: 0, bonus: 0, grossEarnings: sal.grossSalary, pf: sal.pf, esi: 0,
-    professionalTax: 0, tds: sal.tds, lateDeduction: 0, absentDeduction: 0, otherDeductions: 0, manualDeduction: 0,
-    deductionReason: null, notes: null, paymentReference: null, totalDeductions: sal.grossSalary - sal.netSalary,
-    netSalary: sal.netSalary, workingDays: 20, presentDays: 20, absentDays: 0, leaveDays: 0, halfDays: 0,
-    lateDays: 1, status: 'PAID', paidAt: isoDate(2026,11,30), generatedAt: now, isManual: false, createdAt: now, updatedAt: now,
-  });
-}
-
-const holidays = [
+const holidayDefs = [
   ['New Year\'s Day','2026-01-01'],['Martin Luther King Jr. Day','2026-01-19'],['Presidents Day','2026-02-16'],
   ['Memorial Day','2026-05-25'],['Juneteenth','2026-06-19'],['Independence Day','2026-07-03'],
   ['Labor Day','2026-09-07'],['Thanksgiving Day','2026-11-26'],['Christmas Day','2026-12-25'],
-].map(([name, date], i) => ({
+];
+const holidaySet = new Set(holidayDefs.map(([, date]) => date));
+const yearStart = '2026-01-01';
+const yearEnd = '2026-12-24';
+const workdays = [];
+for (let cursor = new Date(`${yearStart}T00:00:00.000Z`); cursor <= new Date(`${yearEnd}T00:00:00.000Z`); cursor.setUTCDate(cursor.getUTCDate() + 1)) {
+  const day = cursor.toISOString().slice(0, 10);
+  const dow = cursor.getUTCDay();
+  if (dow !== 0 && dow !== 6 && !holidaySet.has(day)) workdays.push(day);
+}
+
+function addDays(iso, days) {
+  const d = new Date(`${iso}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function nyIsDst(day) {
+  return day >= '2026-03-08' && day < '2026-11-01';
+}
+
+function nyDateTime(day, hour, minute) {
+  const offset = nyIsDst(day) ? 4 : 5;
+  const utc = new Date(Date.UTC(
+    Number(day.slice(0, 4)),
+    Number(day.slice(5, 7)) - 1,
+    Number(day.slice(8, 10)),
+    hour + offset,
+    minute,
+    0,
+  ));
+  return utc.toISOString();
+}
+
+function shiftStamp(day, hhmm, deltaMinutes) {
+  const [hour, minute] = hhmm.split(':').map(Number);
+  const total = hour * 60 + minute + deltaMinutes;
+  const wrapped = ((total % 1440) + 1440) % 1440;
+  const stampDay = total >= 1440 ? addDays(day, 1) : total < 0 ? addDays(day, -1) : day;
+  return nyDateTime(stampDay, Math.floor(wrapped / 60), wrapped % 60);
+}
+
+function weekdaySpan(start, length) {
+  const days = [];
+  let cursor = start;
+  while (days.length < length) {
+    const dow = new Date(`${cursor}T00:00:00.000Z`).getUTCDay();
+    if (dow !== 0 && dow !== 6 && !holidaySet.has(cursor) && cursor <= yearEnd) days.push(cursor);
+    cursor = addDays(cursor, 1);
+    if (cursor > '2026-12-31') break;
+  }
+  return days;
+}
+
+const leaveByEmpDay = new Map();
+const leaveReasons = ['Family trip', 'Medical appointment', 'Personal errand', 'Home repair', 'Out of town', 'School event'];
+let leaveId = 1;
+staff.forEach((emp, idx) => {
+  const managerId = emp.reportingManagerId || managerIds['dept-hr'];
+  const plans = [
+    { type: 'lt-pto', start: workdays[(idx * 7 + 18) % Math.max(1, workdays.length - 8)], days: 2 + (idx % 3), status: 'APPROVED' },
+    { type: 'lt-sick', start: workdays[(idx * 11 + 40) % Math.max(1, workdays.length - 3)], days: 1, status: 'APPROVED' },
+  ];
+  if (idx % 5 === 0) plans.push({ type: 'lt-personal', start: workdays[(idx * 13 + 70) % Math.max(1, workdays.length - 3)], days: 1, status: idx % 10 === 0 ? 'REJECTED' : 'APPROVED' });
+  if (idx === 12) plans.push({ type: 'lt-pto', start: '2026-12-22', days: 3, status: 'PENDING' });
+  for (const plan of plans) {
+    const span = weekdaySpan(plan.start, plan.days);
+    if (!span.length) continue;
+    leaveRequests.push({
+      id: `lv-${leaveId++}`, employeeId: emp.id, leaveTypeId: plan.type,
+      startDate: `${span[0]}T00:00:00.000Z`, endDate: `${span[span.length - 1]}T00:00:00.000Z`,
+      totalDays: span.length, reason: leaveReasons[(idx + plan.days) % leaveReasons.length],
+      status: plan.status, approvedById: plan.status === 'APPROVED' ? managerId : null,
+      approvedAt: plan.status === 'APPROVED' ? `${span[0]}T15:00:00.000Z` : null,
+      rejectionReason: plan.status === 'REJECTED' ? 'Team coverage needed' : null,
+      createdAt: `${span[0]}T12:00:00.000Z`, updatedAt: now,
+    });
+    if (plan.status === 'APPROVED') {
+      for (const day of span) leaveByEmpDay.set(`${emp.id}|${day}`, plan.type);
+    }
+  }
+});
+
+const overtimeRecords = [];
+const attendanceCorrections = [];
+const monthStats = new Map();
+let att = 1;
+let ot = 1;
+let corr = 1;
+staff.forEach((emp, empIdx) => {
+  const shift = shifts[employees.findIndex((e) => e.id === emp.id) % 3];
+  for (let dayIdx = 0; dayIdx < workdays.length; dayIdx += 1) {
+    const day = workdays[dayIdx];
+    const seed = empIdx * 31 + dayIdx * 17;
+    const onLeave = leaveByEmpDay.has(`${emp.id}|${day}`);
+    let status = 'PRESENT';
+    let late = false;
+    let checkIn = shiftStamp(day, shift.startTime, -4);
+    let checkOut = shiftStamp(day, shift.endTime, 4);
+    let workHours = 8.1;
+    let overtimeHours = 0;
+    if (onLeave) {
+      status = 'ON_LEAVE';
+      checkIn = null;
+      checkOut = null;
+      workHours = 0;
+    } else if (seed % 41 === 0) {
+      status = 'ABSENT';
+      checkIn = null;
+      checkOut = null;
+      workHours = 0;
+    } else if (seed % 29 === 0) {
+      status = 'HALF_DAY';
+      checkIn = shiftStamp(day, shift.startTime, -2);
+      checkOut = shiftStamp(day, shift.startTime, 245);
+      workHours = 4.1;
+    } else {
+      late = seed % 11 === 0;
+      checkIn = shiftStamp(day, shift.startTime, late ? 22 : -4);
+      if (seed % 23 === 0) {
+        overtimeHours = 1.5;
+        checkOut = shiftStamp(day, shift.endTime, 94);
+        workHours = 9.6;
+        overtimeRecords.push({
+          id: `ot-${ot++}`, employeeId: emp.id, date: `${day}T00:00:00.000Z`,
+          overtimeHours, overtimeType: 'REGULAR', rateMultiplier: 1.5,
+          status: seed % 46 === 0 ? 'PENDING' : 'AUTO_APPROVED',
+          approvedById: seed % 46 === 0 ? null : emp.reportingManagerId,
+          approvedAt: seed % 46 === 0 ? null : `${day}T20:00:00.000Z`,
+          notes: 'Project deadline', createdAt: now, updatedAt: now,
+        });
+      }
+    }
+    attendance.push({
+      id: `att-${att++}`, employeeId: emp.id, date: `${day}T00:00:00.000Z`,
+      checkIn, checkOut, status, isLate: late, lateMinutes: late ? 22 : 0, workHours, overtime: overtimeHours,
+      notes: null, workLocation: status === 'PRESENT' || status === 'HALF_DAY' ? 'OFFICE' : null,
+      checkInLatitude: checkIn ? 40.7128 : null, checkInLongitude: checkIn ? -74.006 : null,
+      shiftName: shift.name, shiftStartTime: shift.startTime, shiftEndTime: shift.endTime,
+      shiftBreakDuration: shift.breakDuration, shiftGraceTime: shift.graceTime,
+      shiftStandardWorkHours: shift.standardWorkHours, shiftWorkDays: shift.workDays,
+      checkoutMissing: false, modifiedById: null, modifiedAt: null, modifyReason: null,
+      createdAt: now, updatedAt: now,
+    });
+    const monthKey = `${emp.id}|${day.slice(5, 7)}`;
+    const stats = monthStats.get(monthKey) || { workingDays: 0, presentDays: 0, halfDays: 0, leaveDays: 0, absentDays: 0, lateDays: 0, overtimeHours: 0 };
+    stats.workingDays += 1;
+    if (status === 'PRESENT') stats.presentDays += 1;
+    if (status === 'HALF_DAY') stats.halfDays += 1;
+    if (status === 'ON_LEAVE') stats.leaveDays += 1;
+    if (status === 'ABSENT') stats.absentDays += 1;
+    if (late) stats.lateDays += 1;
+    stats.overtimeHours += overtimeHours;
+    monthStats.set(monthKey, stats);
+    if (seed % 97 === 0 && status === 'PRESENT') {
+      attendanceCorrections.push({
+        id: `corr-${corr++}`, employeeId: emp.id, date: `${day}T00:00:00.000Z`,
+        originalCheckIn: checkIn, originalCheckOut: checkOut,
+        requestedCheckIn: shiftStamp(day, shift.startTime, -10), requestedCheckOut: shiftStamp(day, shift.endTime, 10),
+        reason: 'Forgot to punch on time', status: corr % 3 === 0 ? 'PENDING' : 'APPROVED',
+        approvedById: corr % 3 === 0 ? null : emp.reportingManagerId,
+        approvedAt: corr % 3 === 0 ? null : `${day}T19:00:00.000Z`,
+        rejectionReason: null, createdAt: now, updatedAt: now,
+      });
+    }
+  }
+});
+
+for (const bal of leaveBalances) {
+  const used = leaveRequests
+    .filter((lv) => lv.employeeId === bal.employeeId && lv.leaveTypeId === bal.leaveTypeId && lv.status === 'APPROVED')
+    .reduce((sum, lv) => sum + lv.totalDays, 0);
+  const pending = leaveRequests
+    .filter((lv) => lv.employeeId === bal.employeeId && lv.leaveTypeId === bal.leaveTypeId && lv.status === 'PENDING')
+    .reduce((sum, lv) => sum + lv.totalDays, 0);
+  bal.usedDays = used;
+  bal.pendingDays = pending;
+}
+
+const pfContributions = [];
+const taxCertificates = [];
+const taxCertificateMonths = [];
+for (const emp of staff) {
+  const sal = salaries.find((s) => s.employeeId === emp.id);
+  let pfBalance = 0;
+  let yearIncome = 0;
+  let yearTax = 0;
+  for (let month = 1; month <= 12; month += 1) {
+    const stats = monthStats.get(`${emp.id}|${String(month).padStart(2, '0')}`) || { workingDays: 0, presentDays: 0, halfDays: 0, leaveDays: 0, absentDays: 0, lateDays: 0, overtimeHours: 0 };
+    const presentDays = stats.presentDays;
+    const halfDays = stats.halfDays;
+    const leaveDays = stats.leaveDays;
+    const absentDays = stats.absentDays;
+    const lateDays = stats.lateDays;
+    const overtimePay = stats.overtimeHours * 25;
+    const workingDays = stats.workingDays;
+    const gross = sal.grossSalary + overtimePay;
+    const deductions = sal.grossSalary - sal.netSalary;
+    const net = gross - deductions;
+    const paid = month < 12;
+    const payrollId = `pay-${emp.id}-${month}`;
+    payrollRecords.push({
+      id: payrollId, employeeId: emp.id, month, year: 2026,
+      basicSalary: sal.basicSalary, hra: sal.hra, da: 0, ta: sal.ta, medicalAllowance: sal.medicalAllowance,
+      otherAllowances: 0, overtime: overtimePay, bonus: month === 12 ? 250 : 0, grossEarnings: gross + (month === 12 ? 250 : 0),
+      pf: sal.pf, esi: 0, professionalTax: 0, tds: sal.tds, lateDeduction: 0, absentDeduction: 0,
+      otherDeductions: 0, manualDeduction: 0, deductionReason: null, notes: null,
+      paymentReference: paid ? `ACH-2026-${String(month).padStart(2, '0')}-${emp.employeeCode}` : null,
+      totalDeductions: deductions, netSalary: net + (month === 12 ? 250 : 0),
+      workingDays, presentDays: presentDays + halfDays * 0.5, absentDays, leaveDays, halfDays, lateDays,
+      status: paid ? 'PAID' : 'PROCESSED',
+      paidAt: paid ? isoDate(2026, month, Math.min(28, new Date(Date.UTC(2026, month, 0)).getUTCDate())) : null,
+      generatedAt: now, isManual: false, createdAt: now, updatedAt: now,
+    });
+    pfBalance += sal.pf * 2;
+    pfContributions.push({
+      id: `pf-${emp.id}-${month}`, employeeId: emp.id, payrollRecordId: payrollId, month, year: 2026,
+      employeeContribution: sal.pf, employerContribution: sal.pf, totalContribution: sal.pf * 2,
+      runningBalance: pfBalance, basicSalary: sal.basicSalary, pfRate: 12, notes: null, createdAt: now, updatedAt: now,
+    });
+    yearIncome += gross + (month === 12 ? 250 : 0);
+    yearTax += sal.tds;
+    taxCertificateMonths.push({
+      id: `tcm-${emp.id}-${month}`, employeeId: emp.id, payrollRecordId: payrollId, financialYear: '2026',
+      month, year: 2026, grossEarnings: gross, tds: sal.tds, otherDeductions: 0, netSalary: net,
+      status: paid ? 'RELEASED' : 'GENERATED', certificateNo: paid ? `W2-2026-${emp.employeeCode}-${month}` : null,
+      generatedById: 'emp-admin', releasedAt: paid ? isoDate(2026, month, 28) : null, releasedById: paid ? 'emp-admin' : null,
+      createdAt: now, updatedAt: now,
+    });
+  }
+  taxCertificates.push({
+    id: `tc-${emp.id}`, employeeId: emp.id, financialYear: '2026', totalIncome: yearIncome, totalTaxPaid: yearTax,
+    certificateNo: `W2-2026-${emp.employeeCode}`, issuedAt: isoDate(2026, 12, 20), filePath: null, createdAt: now, updatedAt: now,
+  });
+}
+
+const holidays = holidayDefs.map(([name, date], i) => ({
   id: `hol-${i + 1}`, name, date: `${date}T00:00:00.000Z`, type: 'PUBLIC', isOptional: false,
   description: name, year: 2026, createdAt: now, updatedAt: now,
 }));
@@ -272,7 +485,7 @@ const data = {
   emergencyContact: emergencyContacts,
   attendance,
   attendanceBreak: [],
-  attendanceCorrection: [],
+  attendanceCorrection: attendanceCorrections,
   leaveType: leaveTypes,
   leaveCycle: [{ id: 'cycle-2026', startDate: isoDate(2026,1,1), endDate: isoDate(2026,12,31), status: 'ACTIVE', loadedAt: now, loadedById: 'emp-admin', closedAt: null, notes: 'Calendar year 2026', createdAt: now, updatedAt: now }],
   leaveCycleSnapshot: [],
@@ -285,7 +498,7 @@ const data = {
   appSettings: [{ id: 'default', geofencingEnabled: false, officeLatitude: 40.7128, officeLongitude: -74.006, officeRadiusMeters: 200, officeAddress: '350 Fifth Avenue, New York, NY 10118', leaveCycleStartMonth: 1, leaveCycleStartDay: 1, annualLeaveTypeCode: 'PTO', leaveEncashmentEnabled: false, updatedAt: now }],
   payrollSettings: [],
   manualDeduction: [],
-  pFContribution: [],
+  pFContribution: pfContributions,
   taxSlab: [
     { id: 'tax-1', name: '10% Bracket', minIncome: 0, maxIncome: 11600, fixedTax: 0, taxRate: 10, year: 2026, effectiveFromMonth: 1, effectiveFromYear: 2026, isActive: true, createdAt: now, updatedAt: now },
     { id: 'tax-2', name: '12% Bracket', minIncome: 11600, maxIncome: 47150, fixedTax: 1160, taxRate: 12, year: 2026, effectiveFromMonth: 1, effectiveFromYear: 2026, isActive: true, createdAt: now, updatedAt: now },
@@ -303,15 +516,15 @@ const data = {
   documentField: [],
   employeeDocument: [],
   assignedDocument: [],
-  taxCertificate: [],
-  taxCertificateMonth: [],
+  taxCertificate: taxCertificates,
+  taxCertificateMonth: taxCertificateMonths,
   notification: [],
   onboardingTemplate: [],
   onboardingTemplateItem: [],
   onboarding: [],
   onboardingItem: [],
   overtimeRule: [{ id: 'ot-1', name: 'Standard OT', minOvertimeMinutes: 30, regularRate: 1.5, weekendRate: 2, holidayRate: 2.5, maxDailyHours: 4, maxMonthlyHours: 60, isActive: true, createdAt: now, updatedAt: now }],
-  overtimeRecord: [],
+  overtimeRecord: overtimeRecords,
   appRole: appRoles,
   permission: permissions,
   rolePermission: rolePermissions,
@@ -323,3 +536,4 @@ fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'dummy-us.json'), JSON.stringify(data));
 const nonAdmin = employees.filter((e) => e.employeeCode !== 'ADM-001').length;
 console.log(`Wrote dummy US data: ${nonAdmin} employees + 1 admin`);
+console.log(`Attendance ${attendance.length}, leave ${leaveRequests.length}, payroll ${payrollRecords.length}, overtime ${overtimeRecords.length}, workdays ${workdays.length}`);

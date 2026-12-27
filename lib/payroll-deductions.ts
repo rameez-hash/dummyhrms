@@ -43,16 +43,16 @@ export function getPayrollDeductionBreakdown(
   const lines: DeductionLine[] = [];
 
   if ((r.tds || 0) > 0) {
-    lines.push({ key: 'tds', label: 'Income Tax (FBR)', amount: r.tds! });
+    lines.push({ key: 'tds', label: 'Federal Income Tax', amount: r.tds! });
   }
   if ((r.pf || 0) > 0) {
-    lines.push({ key: 'pf', label: 'Provident Fund', amount: r.pf! });
+    lines.push({ key: 'pf', label: '401(k)', amount: r.pf! });
   }
   if ((r.esi || 0) > 0) {
-    lines.push({ key: 'esi', label: 'EOBI', amount: r.esi! });
+    lines.push({ key: 'esi', label: 'Social Security', amount: r.esi! });
   }
   if ((r.professionalTax || 0) > 0) {
-    lines.push({ key: 'ptax', label: 'Professional Tax', amount: r.professionalTax! });
+    lines.push({ key: 'ptax', label: 'State Tax', amount: r.professionalTax! });
   }
   if ((r.lateDeduction || 0) > 0) {
     lines.push({

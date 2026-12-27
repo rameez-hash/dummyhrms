@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
       employeeId: me.employeeId,
       email: me.email,
       role: me.role,
-      sessionVersion: me.sessionVersion ?? 0,
+      sessionVersion: 0,
     });
 
     await logActivity({

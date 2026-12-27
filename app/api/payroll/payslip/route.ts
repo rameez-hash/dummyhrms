@@ -15,8 +15,8 @@ import path from 'path';
 
 // --- PKR Currency Formatter ---
 const formatPKR = (amount: number) => {
-  if (!amount && amount !== 0) return 'Rs 0';
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  if (!amount && amount !== 0) return '$0';
+  return '$' + Math.round(amount).toLocaleString('en-US');
 };
 
 // --- Load logo as base64 ---
@@ -506,7 +506,7 @@ function generatePayslipHTML(payroll: any, logoBase64: string, lateDeductionDays
             <span>${emp.joiningDate ? formatDate(emp.joiningDate) : '-'}</span>
           </div>
           <div class="info-group">
-            <label>CNIC / NIC</label>
+            <label>SSN</label>
             <span>${formatCnic(emp.panNumber)}</span>
           </div>
         </div>
@@ -552,8 +552,8 @@ function generatePayslipHTML(payroll: any, logoBase64: string, lateDeductionDays
               <span class="item-label">Basic Salary</span>
               <span class="item-value">${formatPKR(payroll.basicSalary)}</span>
             </div>
-            ${payroll.hra ? `<div class="item"><span class="item-label">House Rent Allowance</span><span class="item-value">${formatPKR(payroll.hra)}</span></div>` : ''}
-            ${payroll.da ? `<div class="item"><span class="item-label">Dearness Allowance</span><span class="item-value">${formatPKR(payroll.da)}</span></div>` : ''}
+            ${payroll.hra ? `<div class="item"><span class="item-label">Housing Allowance</span><span class="item-value">${formatPKR(payroll.hra)}</span></div>` : ''}
+            ${payroll.da ? `<div class="item"><span class="item-label">Cost of Living Allowance</span><span class="item-value">${formatPKR(payroll.da)}</span></div>` : ''}
             ${payroll.ta ? `<div class="item"><span class="item-label">Transport Allowance</span><span class="item-value">${formatPKR(payroll.ta)}</span></div>` : ''}
             ${payroll.medicalAllowance ? `<div class="item"><span class="item-label">Medical Allowance</span><span class="item-value">${formatPKR(payroll.medicalAllowance)}</span></div>` : ''}
             ${payroll.otherAllowances ? `<div class="item"><span class="item-label">Other Allowances</span><span class="item-value">${formatPKR(payroll.otherAllowances)}</span></div>` : ''}
@@ -567,10 +567,10 @@ function generatePayslipHTML(payroll: any, logoBase64: string, lateDeductionDays
           
           <div class="deductions">
             <div class="section-title">Deductions</div>
-            ${payroll.tds ? `<div class="item"><span class="item-label">Income Tax (FBR)</span><span class="item-value">${formatPKR(payroll.tds)}</span></div>` : ''}
-            ${payroll.pf ? `<div class="item"><span class="item-label">Provident Fund</span><span class="item-value">${formatPKR(payroll.pf)}</span></div>` : ''}
-            ${payroll.esi ? `<div class="item"><span class="item-label">EOBI</span><span class="item-value">${formatPKR(payroll.esi)}</span></div>` : ''}
-            ${payroll.professionalTax ? `<div class="item"><span class="item-label">Professional Tax</span><span class="item-value">${formatPKR(payroll.professionalTax)}</span></div>` : ''}
+            ${payroll.tds ? `<div class="item"><span class="item-label">Federal Income Tax</span><span class="item-value">${formatPKR(payroll.tds)}</span></div>` : ''}
+            ${payroll.pf ? `<div class="item"><span class="item-label">401(k)</span><span class="item-value">${formatPKR(payroll.pf)}</span></div>` : ''}
+            ${payroll.esi ? `<div class="item"><span class="item-label">Social Security</span><span class="item-value">${formatPKR(payroll.esi)}</span></div>` : ''}
+            ${payroll.professionalTax ? `<div class="item"><span class="item-label">State Tax</span><span class="item-value">${formatPKR(payroll.professionalTax)}</span></div>` : ''}
             ${payroll.otherDeductions ? `<div class="item"><span class="item-label">Other Deductions</span><span class="item-value">${formatPKR(payroll.otherDeductions)}</span></div>` : ''}
             
             ${(payroll.lateDeduction > 0 || absentDed > 0) ? `

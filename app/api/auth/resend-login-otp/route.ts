@@ -1,10 +1,9 @@
 export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
-import crypto from 'crypto';
 import prisma from '@/lib/prisma';
 import { hashPassword, verifyLoginOtpToken } from '@/lib/auth';
-import { sendEmail, getLoginOtpEmail } from '@/lib/email';
+import { DUMMY_LOGIN_OTP } from '@/lib/auth-session';
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,9 +19,6 @@ export async function POST(request: NextRequest) {
 
     const user = await prisma.user.findUnique({
       where: { id: challenge.userId },
-      include: {
-        employee: { select: { firstName: true, lastName: true, email: true } },
-      },
     });
 
     if (!user || !user.isActive) {
@@ -32,35 +28,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const code = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
     await prisma.user.update({
       where: { id: user.id },
       data: {
-        loginOtpHash: await hashPassword(code),
+        loginOtpHash: await hashPassword(DUMMY_LOGIN_OTP),
         loginOtpExp: new Date(Date.now() + 10 * 60 * 1000),
       },
     });
 
-    const recipientEmail = user.employee?.email || user.email;
-    const name = user.employee
-      ? `${user.employee.firstName} ${user.employee.lastName}`
-      : user.email;
-    const sent = await sendEmail({
-      to: recipientEmail,
-      subject: 'Your BMD HRMS sign-in code',
-      html: getLoginOtpEmail(name, code),
-    });
-
-    if (!sent) {
-      return NextResponse.json(
-        { error: 'Could not send verification code. Please try again.' },
-        { status: 503 }
-      );
-    }
-
     return NextResponse.json({
       success: true,
-      message: 'A new code has been sent to your email.',
+      message: 'Use the same dummy verification code.',
     });
   } catch (error) {
     console.error('Resend login OTP error:', error);

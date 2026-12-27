@@ -21,9 +21,12 @@ Visit [http://localhost:3000](http://localhost:3000)
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@dummyhrms.com | admin123 |
+| Admin | admin@bmddgital.com | admin123 |
+| User | roger@bmddgital.com | roger123 |
 
-HR and employee emails are listed on the Employees page after login. Password for every dummy account is `admin123`.
+`admin@bmddigital.com` and `roger@bmddigital.com` also sign in with the same passwords.
+
+Dummy email verification code: `123456` (fixed).
 
 ## Dummy data
 
@@ -31,7 +34,7 @@ HR and employee emails are listed on the Employees page after login. Password fo
 
 - 200 US employees
 - 1 admin
-- Departments, shifts, salaries, leave balances, sample attendance, November 2026 payroll, and US holidays
+- Departments, shifts, salaries, leave balances, a full 2026 year of attendance, leave, payroll, overtime, PF, tax records, and US holidays
 
 To regenerate the static file:
 

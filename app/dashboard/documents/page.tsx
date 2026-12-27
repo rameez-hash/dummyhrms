@@ -29,7 +29,7 @@ interface Document {
 }
 
 const DOC_TYPES = [
-  { value: 'NIC', label: 'National ID Card (NIC)' },
+  { value: 'NIC', label: 'Social Security Card' },
   { value: 'PASSPORT', label: 'Passport' },
   { value: 'DRIVING_LICENSE', label: 'Driving License' },
   { value: 'BANK_STATEMENT', label: 'Bank Statement' },
@@ -337,7 +337,7 @@ function DocumentsPageContent() {
             label="Document Title"
             value={uploadForm.title}
             onChange={e => setUploadForm(p => ({ ...p, title: e.target.value }))}
-            placeholder="e.g., NIC Front Copy"
+            placeholder="e.g., SSN Card Front Copy"
             required
           />
           <Select

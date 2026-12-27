@@ -407,7 +407,7 @@ export default function EditEmployeePage() {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
-  // Calculate tax based on Pakistan tax slabs
+  // Calculate tax based on US federal tax brackets
   const calculateTax = (monthlyIncome: number): number => {
     if (!taxSlabs || taxSlabs.length === 0) return 0;
     
@@ -614,11 +614,11 @@ export default function EditEmployeePage() {
                   onChange={handleChange}
                 />
                 <Input
-                  label="CNIC / NIC"
+                  label="SSN"
                   name="panNumber"
                   value={formData.panNumber}
                   onChange={(e) => setFormData({ ...formData, panNumber: formatCnicInput(e.target.value) })}
-                  placeholder="XXXXX-XXXXXXX-X"
+                  placeholder="XXX-XX-XXXX"
                 />
                 <Input
                   label="Date of Birth"
@@ -844,7 +844,7 @@ export default function EditEmployeePage() {
                       onChange={handleChange}
                     />
                     <Input
-                      label="Dearness Allowance (DA)"
+                      label="Cost of Living Allowance"
                       type="number"
                       name="da"
                       value={formData.da}
@@ -878,21 +878,21 @@ export default function EditEmployeePage() {
                   <h3 className="text-lg font-semibold text-slate-900 mb-4">📉 Deductions</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <Input
-                      label="Provident Fund (PF)"
+                      label="401(k)"
                       type="number"
                       name="pf"
                       value={formData.pf}
                       onChange={handleChange}
                     />
                     <Input
-                      label="ESI"
+                      label="Social Security"
                       type="number"
                       name="esi"
                       value={formData.esi}
                       onChange={handleChange}
                     />
                     <Input
-                      label="Professional Tax"
+                      label="State Tax"
                       type="number"
                       name="professionalTax"
                       value={formData.professionalTax}
@@ -900,7 +900,7 @@ export default function EditEmployeePage() {
                     />
                     <div className="relative">
                       <Input
-                        label="Income Tax (FBR)"
+                        label="Federal Income Tax"
                         type="number"
                         name="tds"
                         value={formData.tds}
@@ -926,15 +926,15 @@ export default function EditEmployeePage() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
                       <p className="text-sm text-slate-600 mb-1">Gross Monthly Salary</p>
-                      <p className="text-2xl font-bold text-emerald-600">Rs {grossSalary.toLocaleString('en-PK')}</p>
+                      <p className="text-2xl font-bold text-emerald-600">${grossSalary.toLocaleString('en-US')}</p>
                     </div>
                     <div>
                       <p className="text-sm text-slate-600 mb-1">Total Deductions</p>
-                      <p className="text-2xl font-bold text-red-600">Rs {totalDeductions.toLocaleString('en-PK')}</p>
+                      <p className="text-2xl font-bold text-red-600">${totalDeductions.toLocaleString('en-US')}</p>
                     </div>
                     <div>
                       <p className="text-sm text-slate-600 mb-1">Net Monthly Salary</p>
-                      <p className="text-2xl font-bold text-emerald-600">Rs {netSalary.toLocaleString('en-PK')}</p>
+                      <p className="text-2xl font-bold text-emerald-600">${netSalary.toLocaleString('en-US')}</p>
                     </div>
                   </div>
                 </div>
@@ -948,7 +948,7 @@ export default function EditEmployeePage() {
                   name="bankName"
                   value={formData.bankName}
                   onChange={handleChange}
-                  placeholder="e.g., HBL, MCB, UBL"
+                  placeholder="e.g., Chase, Bank of America"
                 />
                 <Input
                   label="Account Number"
@@ -958,11 +958,11 @@ export default function EditEmployeePage() {
                   placeholder="Enter account number"
                 />
                 <Input
-                  label="IBAN"
+                  label="Routing Number"
                   name="ifscCode"
                   value={formData.ifscCode}
                   onChange={handleChange}
-                  placeholder="PK00XXXX0000000000000000"
+                  placeholder="021000021"
                 />
                 <Input
                   label="Branch Address"
@@ -991,7 +991,7 @@ export default function EditEmployeePage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input label="Name *" value={contactForm.name} onChange={e => setContactForm(f => ({ ...f, name: e.target.value }))} placeholder="Full name" />
                       <Input label="Relationship *" value={contactForm.relationship} onChange={e => setContactForm(f => ({ ...f, relationship: e.target.value }))} placeholder="e.g., Father, Mother, Spouse" />
-                      <Input label="Phone *" value={contactForm.phone} onChange={e => setContactForm(f => ({ ...f, phone: e.target.value }))} placeholder="+92 XXX XXXXXXX" />
+                      <Input label="Phone *" value={contactForm.phone} onChange={e => setContactForm(f => ({ ...f, phone: e.target.value }))} placeholder="+1 (212) 555-0100" />
                       <Input label="Email" value={contactForm.email} onChange={e => setContactForm(f => ({ ...f, email: e.target.value }))} placeholder="Optional" />
                     </div>
                     <Input label="Address" value={contactForm.address} onChange={e => setContactForm(f => ({ ...f, address: e.target.value }))} placeholder="Optional" />

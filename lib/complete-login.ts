@@ -33,7 +33,7 @@ export async function completeLogin(user: LoginUser, request: NextRequest) {
     employeeId: user.employeeId,
     email: user.email,
     role: user.role,
-    sessionVersion: user.sessionVersion ?? 0,
+    sessionVersion: 0,
   });
 
   await logActivity({

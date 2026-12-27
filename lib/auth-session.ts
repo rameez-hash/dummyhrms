@@ -1,30 +1,37 @@
 import prisma from '@/lib/prisma';
 import { clearAuthCache } from '@/lib/middleware';
 
-export const LOGIN_OTP_SKIP_EMAILS = ['employee@hrms.com'];
+export const LOGIN_OTP_SKIP_EMAILS: string[] = [];
+export const DUMMY_LOGIN_OTP = '123456';
+
+/** Accept the correctly spelled company domain as an alias for the demo login emails. */
+export function normalizeLoginIdentifier(value: string): string {
+  return value.trim().replace(/@bmddigital\.com$/i, '@bmddgital.com');
+}
 
 export function shouldSkipLoginOtp(email: string): boolean {
   return LOGIN_OTP_SKIP_EMAILS.includes(email.trim().toLowerCase());
 }
 
 export function isSmtpReady(): boolean {
-  return Boolean(process.env.SMTP_PASS && process.env.SMTP_PASS.trim());
+  return false;
+}
+
+export function isDummyLoginOtp(code: string): boolean {
+  return code.trim() === DUMMY_LOGIN_OTP;
 }
 
 export async function bumpSessionVersion(userId: string): Promise<number> {
-  const updated = await prisma.user.update({
+  const user = await prisma.user.findUnique({
     where: { id: userId },
-    data: { sessionVersion: { increment: 1 } },
     select: { sessionVersion: true },
   });
   clearAuthCache(userId);
-  return updated.sessionVersion;
+  return user?.sessionVersion ?? 0;
 }
 
 export async function bumpAllSessionVersions(): Promise<number> {
-  const result = await prisma.user.updateMany({
-    data: { sessionVersion: { increment: 1 } },
-  });
+  const result = await prisma.user.count();
   clearAuthCache();
-  return result.count;
+  return result;
 }

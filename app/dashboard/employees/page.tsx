@@ -284,7 +284,7 @@ function EmployeesPageContent() {
     } catch { /* silent */ }
   }, [token]);
 
-  // Calculate tax based on Pakistan tax slabs
+  // Calculate tax based on US federal tax brackets
   const calculateTax = (monthlyIncome: number): number => {
     if (!taxSlabs || taxSlabs.length === 0) return 0;
     
@@ -1272,7 +1272,7 @@ function EmployeesPageContent() {
                   label="Phone"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 XXXXXXXXXX"
+                  placeholder="+1 (212) 555-0100"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1309,11 +1309,11 @@ function EmployeesPageContent() {
                     ]}
                   />
                   <Input
-                    label="NIC / CNIC"
+                    label="SSN"
                     name="panNumber"
                     value={formData.panNumber}
                     onChange={(e) => setFormData({ ...formData, panNumber: formatCnicInput(e.target.value) })}
-                    placeholder="XXXXX-XXXXXXX-X"
+                    placeholder="XXX-XX-XXXX"
                   />
                 </div>
 
@@ -1322,7 +1322,7 @@ function EmployeesPageContent() {
                     label="Nationality"
                     value={formData.nationality}
                     onChange={(e) => setFormData({ ...formData, nationality: e.target.value })}
-                    placeholder="e.g., Pakistani"
+                    placeholder="e.g., American"
                   />
                   <Input
                     label="City"
@@ -1340,7 +1340,7 @@ function EmployeesPageContent() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input
-                    label="State / Province"
+                    label="State"
                     value={formData.state}
                     onChange={(e) => setFormData({ ...formData, state: e.target.value })}
                   />
@@ -1562,7 +1562,7 @@ function EmployeesPageContent() {
                       hint="Base monthly salary"
                     />
                     <Input
-                      label="House Rent Allowance (HRA)"
+                      label="Housing Allowance"
                       type="number"
                       value={formData.hra}
                       onChange={(e) => setFormData({ ...formData, hra: e.target.value })}
@@ -1570,7 +1570,7 @@ function EmployeesPageContent() {
                       hint="Housing allowance"
                     />
                     <Input
-                      label="Dearness Allowance (DA)"
+                      label="Cost of Living Allowance"
                       type="number"
                       value={formData.da}
                       onChange={(e) => setFormData({ ...formData, da: e.target.value })}
@@ -1618,7 +1618,7 @@ function EmployeesPageContent() {
                     </div>
                   </div>
                   <div className="space-y-4">
-                    {/* Provident Fund Toggle */}
+                    {/* 401(k) Toggle */}
                     <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-3">
@@ -1630,7 +1630,7 @@ function EmployeesPageContent() {
                             className="w-5 h-5 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500"
                           />
                           <label htmlFor="pfEnabled" className="flex flex-col">
-                            <span className="font-semibold text-slate-900 text-sm">Enable Provident Fund (PF)</span>
+                            <span className="font-semibold text-slate-900 text-sm">Enable 401(k)</span>
                             <span className="text-xs text-slate-500">Automatically deduct PF from salary</span>
                           </label>
                         </div>
@@ -1649,7 +1649,7 @@ function EmployeesPageContent() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <Input
-                        label="Professional Tax"
+                        label="State Tax"
                         type="number"
                         value={formData.professionalTax}
                         onChange={(e) => setFormData({ ...formData, professionalTax: e.target.value })}
@@ -1658,7 +1658,7 @@ function EmployeesPageContent() {
                       />
                       <div className="relative">
                         <Input
-                          label="Income Tax (FBR)"
+                          label="Federal Income Tax"
                           type="number"
                           value={formData.tds}
                           onChange={(e) => setFormData({ ...formData, tds: e.target.value })}
@@ -1687,7 +1687,7 @@ function EmployeesPageContent() {
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <span className="text-sm text-slate-600">Gross Salary</span>
-                        <span className="font-semibold text-emerald-600">Rs {grossSalary.toLocaleString()}</span>
+                        <span className="font-semibold text-emerald-600">${grossSalary.toLocaleString()}</span>
                       </div>
                       
                       {/* Individual Deductions */}
@@ -1697,25 +1697,25 @@ function EmployeesPageContent() {
                           <div className="space-y-2">
                             {pfAmount > 0 && (
                               <div className="flex justify-between items-center">
-                                <span className="text-sm text-slate-600 pl-2">• Provident Fund</span>
-                                <span className="font-medium text-red-600">- Rs {pfAmount.toLocaleString()}</span>
+                                <span className="text-sm text-slate-600 pl-2">• 401(k)</span>
+                                <span className="font-medium text-red-600">- ${pfAmount.toLocaleString()}</span>
                               </div>
                             )}
                             {Number(formData.professionalTax) > 0 && (
                               <div className="flex justify-between items-center">
-                                <span className="text-sm text-slate-600 pl-2">• Professional Tax</span>
-                                <span className="font-medium text-red-600">- Rs {Number(formData.professionalTax).toLocaleString()}</span>
+                                <span className="text-sm text-slate-600 pl-2">• State Tax</span>
+                                <span className="font-medium text-red-600">- ${Number(formData.professionalTax).toLocaleString()}</span>
                               </div>
                             )}
                             {Number(formData.tds) > 0 && (
                               <div className="flex justify-between items-center">
                                 <span className="text-sm text-slate-600 pl-2">• Income Tax</span>
-                                <span className="font-medium text-red-600">- Rs {Number(formData.tds).toLocaleString()}</span>
+                                <span className="font-medium text-red-600">- ${Number(formData.tds).toLocaleString()}</span>
                               </div>
                             )}
                             <div className="flex justify-between items-center pt-1 border-t border-slate-200">
                               <span className="text-sm font-medium text-slate-700">Total Deductions</span>
-                              <span className="font-semibold text-red-600">- Rs {totalDeductions.toLocaleString()}</span>
+                              <span className="font-semibold text-red-600">- ${totalDeductions.toLocaleString()}</span>
                             </div>
                           </div>
                         </div>
@@ -1723,7 +1723,7 @@ function EmployeesPageContent() {
                       
                       <div className="border-t border-emerald-200 pt-3 flex justify-between items-center">
                         <span className="font-bold text-slate-900">Net Salary</span>
-                        <span className="font-bold text-xl text-emerald-600">Rs {netSalary.toLocaleString()}</span>
+                        <span className="font-bold text-xl text-emerald-600">${netSalary.toLocaleString()}</span>
                       </div>
                     </div>
                   </Card>
@@ -1760,7 +1760,7 @@ function EmployeesPageContent() {
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <Input label="Name" value={contact.name} onChange={(e) => { const updated = [...modalEmergencyContacts]; updated[index] = { ...updated[index], name: e.target.value }; setModalEmergencyContacts(updated); }} placeholder="Full name" />
-                        <Input label="Phone" value={contact.phone} onChange={(e) => { const updated = [...modalEmergencyContacts]; updated[index] = { ...updated[index], phone: e.target.value }; setModalEmergencyContacts(updated); }} placeholder="+92 XXX XXXXXXX" />
+                        <Input label="Phone" value={contact.phone} onChange={(e) => { const updated = [...modalEmergencyContacts]; updated[index] = { ...updated[index], phone: e.target.value }; setModalEmergencyContacts(updated); }} placeholder="+1 (212) 555-0100" />
                         <Input label="Relationship" value={contact.relationship} onChange={(e) => { const updated = [...modalEmergencyContacts]; updated[index] = { ...updated[index], relationship: e.target.value }; setModalEmergencyContacts(updated); }} placeholder="e.g., Father, Mother" />
                       </div>
                     </div>
@@ -1782,7 +1782,7 @@ function EmployeesPageContent() {
                     label="Bank Name"
                     value={formData.bankName}
                     onChange={(e) => setFormData({ ...formData, bankName: e.target.value })}
-                    placeholder="e.g., HBL, MCB, UBL"
+                    placeholder="e.g., Chase, Bank of America"
                   />
                   <Input
                     label="Account Number"
@@ -1793,10 +1793,10 @@ function EmployeesPageContent() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Input
-                    label="IBAN"
+                    label="Routing Number"
                     value={formData.ifscCode}
                     onChange={(e) => setFormData({ ...formData, ifscCode: e.target.value.toUpperCase() })}
-                    placeholder="PK00XXXX0000000000000000"
+                    placeholder="021000021"
                   />
                   <Input
                     label="Branch Address"

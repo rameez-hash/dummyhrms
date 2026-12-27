@@ -80,8 +80,8 @@ interface PayrollSettingsData {
 }
 
 const formatPKR = (amount: number) => {
-  if (!amount && amount !== 0) return 'Rs 0';
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  if (!amount && amount !== 0) return '$0';
+  return '$' + Math.round(amount).toLocaleString('en-US');
 };
 
 const MONTHS = [
@@ -113,7 +113,7 @@ const TABS: { id: Tab; label: string; icon: React.ReactNode; desc: string }[] = 
   { id: 'payroll', label: 'Payroll', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18v-.008zm-12 0h.008v.008H6v-.008z" /></svg>, desc: 'Monthly payroll' },
   { id: 'leave', label: 'Leave Types', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>, desc: 'Leave policies' },
   { id: 'late', label: 'Late Rules', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>, desc: 'Deduction rules' },
-  { id: 'tax', label: 'Tax Slabs', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>, desc: 'FBR tax rates' },
+  { id: 'tax', label: 'Tax Slabs', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" /></svg>, desc: 'IRS tax rates' },
   { id: 'docfields', label: 'Document Fields', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>, desc: 'Document types' },
   { id: 'general', label: 'General', icon: <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>, desc: 'Organization' },
 ];
@@ -203,14 +203,14 @@ function SettingsPageContent() {
   // General
   const [generalSettings, setGeneralSettings] = useState({
     companyName: '', currency: 'USD', timezone: 'America/New_York',
-    financialYearStart: '7', weeklyOff: 'SUNDAY',
+    financialYearStart: '1', weeklyOff: 'SUNDAY',
   });
   const [geofenceSettings, setGeofenceSettings] = useState({
     geofencingEnabled: false,
-    officeLatitude: '24.8863',
-    officeLongitude: '67.1606',
+    officeLatitude: '40.7128',
+    officeLongitude: '-74.006',
     officeRadiusMeters: '200',
-    officeAddress: 'NASTP Karachi, Main Shahrah-e-Faisal, Faisal Cantonment, Karachi, Pakistan',
+    officeAddress: '350 Fifth Avenue, New York, NY 10118',
   });
 
   // Document Fields
@@ -302,10 +302,10 @@ function SettingsPageContent() {
         const data = d.data || {};
         setGeofenceSettings({
           geofencingEnabled: !!data.geofencingEnabled,
-          officeLatitude: data.officeLatitude != null ? String(data.officeLatitude) : '24.8863',
-          officeLongitude: data.officeLongitude != null ? String(data.officeLongitude) : '67.1606',
+          officeLatitude: data.officeLatitude != null ? String(data.officeLatitude) : '40.7128',
+          officeLongitude: data.officeLongitude != null ? String(data.officeLongitude) : '-74.006',
           officeRadiusMeters: data.officeRadiusMeters != null ? String(data.officeRadiusMeters) : '200',
-          officeAddress: data.officeAddress || 'NASTP Karachi, Main Shahrah-e-Faisal, Faisal Cantonment, Karachi, Pakistan',
+          officeAddress: data.officeAddress || '350 Fifth Avenue, New York, NY 10118',
         });
       }
     } catch (e) { console.error(e); } finally { setLoading(false); }
@@ -597,8 +597,8 @@ function SettingsPageContent() {
 
   const handleLoadTaxPreset = async () => {
     openConfirm({
-      title: 'Load FBR Tax Slabs',
-      message: `This will load 8 official FBR progressive slabs for tax year 2026-2027 (tax year ${taxYear}) effective from ${getMonthName(presetEffective.month)} ${presetEffective.year}. Previous active slabs will be deactivated. Payroll from that month onward will use the new rates.`,
+      title: 'Load US Federal Tax Brackets',
+      message: `This will load 7 US federal income tax brackets for tax year ${taxYear} effective from ${getMonthName(presetEffective.month)} ${presetEffective.year}. Previous active slabs will be deactivated. Payroll from that month onward will use the new rates.`,
       variant: 'warning',
       confirmText: 'Load Template',
       onConfirm: async () => {
@@ -616,7 +616,7 @@ function SettingsPageContent() {
           });
           const d = await res.json();
           if (res.ok) {
-            toastRef.current.success(d.message || 'FBR slabs loaded');
+            toastRef.current.success(d.message || 'US federal tax brackets loaded');
             fetchTaxSlabs();
           } else {
             toastRef.current.error(d.error || 'Failed to load preset');
@@ -1455,7 +1455,7 @@ function SettingsPageContent() {
                   <div className="grid grid-cols-2 gap-4 mb-4">
                     <Input label="Rule Name *" value={lateForm.name} onChange={(e) => setLateForm({ ...lateForm, name: e.target.value })} placeholder="3x Warning" />
                     <Select label="Deduction Type" value={lateForm.deductionType} onChange={(e) => setLateForm({ ...lateForm, deductionType: e.target.value })}
-                      options={[{ value: 'PER_LATE_DAYS', label: 'Every N Lates = X Days' }, { value: 'FIXED', label: 'Fixed Amount (Rs)' }, { value: 'PERCENTAGE', label: 'Percentage (%)' }, { value: 'DAYS', label: 'Days Salary' }]} />
+                      options={[{ value: 'PER_LATE_DAYS', label: 'Every N Lates = X Days' }, { value: 'FIXED', label: 'Fixed Amount ($)' }, { value: 'PERCENTAGE', label: 'Percentage (%)' }, { value: 'DAYS', label: 'Days Salary' }]} />
                     <Input label="Min Late Count" type="number" value={lateForm.minLateCount} onChange={(e) => setLateForm({ ...lateForm, minLateCount: parseInt(e.target.value) || 0 })} min={0} />
                     <Input label="Max Late Count" type="number" value={lateForm.maxLateCount} onChange={(e) => setLateForm({ ...lateForm, maxLateCount: parseInt(e.target.value) || 0 })} min={0} hint="0 = unlimited" />
                     <Input label={lateForm.deductionType === 'PER_LATE_DAYS' ? 'Every N Lates' : 'Deduction Value'} type="number" value={lateForm.deductionValue} onChange={(e) => setLateForm({ ...lateForm, deductionValue: parseFloat(e.target.value) || 0 })} min={0} 
@@ -1536,7 +1536,7 @@ function SettingsPageContent() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900">Income Tax Slabs</h2>
-                  <p className="text-xs text-slate-500">Pakistan FBR • Tax year {taxYear}</p>
+                  <p className="text-xs text-slate-500">US federal tax • Tax year {taxYear}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
                   <Input label="Tax year" type="number" value={taxYear} onChange={(e) => setTaxYear(parseInt(e.target.value) || new Date().getFullYear())} className="w-28" />
@@ -1576,14 +1576,14 @@ function SettingsPageContent() {
                     <strong>{activeForPayroll.label}</strong>.
                   </p>
                 ) : (
-                  <p className="text-sm text-amber-800">No active slabs for this payroll month. Load the FBR template or add slabs with an effective date on or before this month.</p>
+                  <p className="text-sm text-amber-800">No active brackets for this payroll month. Load the US federal template or add brackets with an effective date on or before this month.</p>
                 )}
               </div>
 
               {isAdmin && (
                 <Card className="border border-slate-200">
-                  <h3 className="font-bold text-slate-900 mb-1">Load official FBR template</h3>
-                  <p className="text-sm text-slate-500 mb-4">Creates all 8 progressive slabs (FBR 2026-2027) for the selected tax year. Use when FBR rates change — payroll from the effective month will pick up the new set automatically.</p>
+                  <h3 className="font-bold text-slate-900 mb-1">Load official US federal template</h3>
+                  <p className="text-sm text-slate-500 mb-4">Creates all 7 federal income tax brackets for the selected tax year. Use when rates change — payroll from the effective month will pick up the new set automatically.</p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-4">
                     <Input
                       label="Effective from month"
@@ -1592,7 +1592,7 @@ function SettingsPageContent() {
                       max={12}
                       value={presetEffective.month}
                       onChange={(e) => setPresetEffective((s) => ({ ...s, month: Math.min(12, Math.max(1, parseInt(e.target.value) || 1)) }))}
-                      hint="1 = Jan, 7 = Jul"
+                      hint="1 = Jan"
                     />
                     <Input
                       label="Effective from year"
@@ -1602,7 +1602,7 @@ function SettingsPageContent() {
                     />
                   </div>
                   <Button onClick={handleLoadTaxPreset} loading={loadPresetLoading} variant="secondary">
-                    Load FBR template ({taxYear})
+                    Load US federal template ({taxYear})
                   </Button>
                 </Card>
               )}
@@ -1615,9 +1615,9 @@ function SettingsPageContent() {
                     <Input label="Tax year" type="number" value={taxForm.year} onChange={(e) => setTaxForm({ ...taxForm, year: parseInt(e.target.value) || taxYear })} />
                     <Input label="Effective from month" type="number" min={1} max={12} value={taxForm.effectiveFromMonth} onChange={(e) => setTaxForm({ ...taxForm, effectiveFromMonth: Math.min(12, Math.max(1, parseInt(e.target.value) || 1)) })} hint="Payroll from this month uses this set" />
                     <Input label="Effective from year" type="number" value={taxForm.effectiveFromYear} onChange={(e) => setTaxForm({ ...taxForm, effectiveFromYear: parseInt(e.target.value) || taxForm.year })} />
-                    <Input label="Min Income (Rs)" type="number" value={taxForm.minIncome} onChange={(e) => setTaxForm({ ...taxForm, minIncome: parseFloat(e.target.value) || 0 })} />
-                    <Input label="Max Income (Rs)" type="number" value={taxForm.maxIncome} onChange={(e) => setTaxForm({ ...taxForm, maxIncome: parseFloat(e.target.value) || 0 })} hint="0 = no limit" />
-                    <Input label="Fixed Tax (Rs)" type="number" value={taxForm.fixedTax} onChange={(e) => setTaxForm({ ...taxForm, fixedTax: parseFloat(e.target.value) || 0 })} />
+                    <Input label="Min Income ($)" type="number" value={taxForm.minIncome} onChange={(e) => setTaxForm({ ...taxForm, minIncome: parseFloat(e.target.value) || 0 })} />
+                    <Input label="Max Income ($)" type="number" value={taxForm.maxIncome} onChange={(e) => setTaxForm({ ...taxForm, maxIncome: parseFloat(e.target.value) || 0 })} hint="0 = no limit" />
+                    <Input label="Fixed Tax ($)" type="number" value={taxForm.fixedTax} onChange={(e) => setTaxForm({ ...taxForm, fixedTax: parseFloat(e.target.value) || 0 })} />
                     <Input label="Tax Rate (%)" type="number" value={taxForm.taxRate} onChange={(e) => setTaxForm({ ...taxForm, taxRate: parseFloat(e.target.value) || 0 })} />
                   </div>
                   <div className="flex gap-2 justify-end">
@@ -1687,7 +1687,7 @@ function SettingsPageContent() {
                 <Card className="border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/50 to-white">
                   <h3 className="font-bold text-slate-900 mb-4">{editingDocField ? 'Edit Document Field' : 'New Document Field'}</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                    <Input label="Field Name *" value={docFieldForm.name} onChange={(e) => setDocFieldForm({ ...docFieldForm, name: e.target.value })} placeholder="e.g. CNIC, Passport, Degree" />
+                    <Input label="Field Name *" value={docFieldForm.name} onChange={(e) => setDocFieldForm({ ...docFieldForm, name: e.target.value })} placeholder="e.g. SSN, Passport, Degree" />
                     <Input label="Description" value={docFieldForm.description} onChange={(e) => setDocFieldForm({ ...docFieldForm, description: e.target.value })} placeholder="Optional description" />
                   </div>
                   <div className="flex flex-wrap gap-6 mb-4">
@@ -1756,7 +1756,7 @@ function SettingsPageContent() {
                 <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-12 text-center">
                   <svg className="w-10 h-10 text-slate-400 mx-auto mb-2" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>
                   <h3 className="text-lg font-semibold text-slate-700">No Document Fields</h3>
-                  <p className="text-sm text-slate-500">Create document types like CNIC, Passport, etc.</p>
+                  <p className="text-sm text-slate-500">Create document types like SSN, Passport, etc.</p>
                 </div>
               )}
             </div>
@@ -1773,14 +1773,14 @@ function SettingsPageContent() {
                     <div className="grid grid-cols-2 gap-4">
                       <Input label="Company Name" value={generalSettings.companyName} onChange={(e) => setGeneralSettings({ ...generalSettings, companyName: e.target.value })} placeholder="Your Company" />
                       <Select label="Currency" value={generalSettings.currency} onChange={(e) => setGeneralSettings({ ...generalSettings, currency: e.target.value })}
-                        options={[{ value: 'PKR', label: 'PKR - Pakistani Rupee' }, { value: 'USD', label: 'USD - US Dollar' }, { value: 'AED', label: 'AED - Dirham' }]} />
+                        options={[{ value: 'USD', label: 'USD - US Dollar' }]} />
                     </div>
                   </div>
                   <div className="border-t pt-6">
                     <h3 className="font-bold text-slate-900 mb-3">Regional</h3>
                     <div className="grid grid-cols-2 gap-4">
                       <Select label="Timezone" value={generalSettings.timezone} onChange={(e) => setGeneralSettings({ ...generalSettings, timezone: e.target.value })}
-                        options={[{ value: 'Asia/Karachi', label: 'Asia/Karachi (PKT)' }, { value: 'Asia/Dubai', label: 'Asia/Dubai (GST)' }, { value: 'Asia/Kolkata', label: 'Asia/Kolkata (IST)' }, { value: 'Europe/London', label: 'Europe/London (GMT)' }]} />
+                        options={[{ value: 'America/New_York', label: 'America/New_York (Eastern)' }, { value: 'America/Chicago', label: 'America/Chicago (Central)' }, { value: 'America/Denver', label: 'America/Denver (Mountain)' }, { value: 'America/Los_Angeles', label: 'America/Los_Angeles (Pacific)' }]} />
                       <Select label="Weekly Off" value={generalSettings.weeklyOff} onChange={(e) => setGeneralSettings({ ...generalSettings, weeklyOff: e.target.value })}
                         options={[{ value: 'SUNDAY', label: 'Sunday' }, { value: 'FRIDAY', label: 'Friday' }, { value: 'SATURDAY', label: 'Saturday' }, { value: 'FRIDAY_SATURDAY', label: 'Fri & Sat' }, { value: 'SATURDAY_SUNDAY', label: 'Sat & Sun' }]} />
                     </div>
@@ -1822,20 +1822,20 @@ function SettingsPageContent() {
                         label="Latitude"
                         value={geofenceSettings.officeLatitude}
                         onChange={(e) => setGeofenceSettings({ ...geofenceSettings, officeLatitude: e.target.value })}
-                        placeholder="24.8863"
+                        placeholder="40.7128"
                         disabled={!isAdmin}
                       />
                       <Input
                         label="Longitude"
                         value={geofenceSettings.officeLongitude}
                         onChange={(e) => setGeofenceSettings({ ...geofenceSettings, officeLongitude: e.target.value })}
-                        placeholder="67.1606"
+                        placeholder="-74.0060"
                         disabled={!isAdmin}
                       />
                     </div>
                     <div className="p-4 mt-4 bg-sky-50 border border-sky-200 rounded-xl">
                       <p className="text-sm text-sky-900">
-                        <strong>Default:</strong> NASTP Karachi coordinates are pre-filled. Pin exact location from Google Maps before enabling. Admin manual attendance is never blocked.
+                        <strong>Default:</strong> New York office coordinates are pre-filled. Pin the exact location from Google Maps before enabling. Admin manual attendance is never blocked.
                       </p>
                     </div>
                     {isAdmin && (
@@ -1847,10 +1847,10 @@ function SettingsPageContent() {
                   <div className="border-t pt-6">
                     <h3 className="font-bold text-slate-900 mb-3">Financial Year</h3>
                     <Select label="Starts In" value={generalSettings.financialYearStart} onChange={(e) => setGeneralSettings({ ...generalSettings, financialYearStart: e.target.value })}
-                      options={[{ value: '1', label: 'January' }, { value: '4', label: 'April' }, { value: '7', label: 'July (Pakistan)' }, { value: '10', label: 'October' }]} className="max-w-xs" />
+                      options={[{ value: '1', label: 'January' }, { value: '4', label: 'April' }, { value: '7', label: 'July' }, { value: '10', label: 'October' }]} className="max-w-xs" />
                   </div>
                   <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
-                    <p className="text-sm text-emerald-800"><strong>Pakistan Defaults:</strong> PKR currency, Asia/Karachi timezone, Financial year July–June, Sunday off.</p>
+                    <p className="text-sm text-emerald-800"><strong>US Defaults:</strong> USD currency, America/New_York timezone, Financial year January–December, Sunday off.</p>
                   </div>
                   <div className="flex justify-end">
                     <Button onClick={() => toastRef.current.success('Settings saved')}>Save Settings</Button>

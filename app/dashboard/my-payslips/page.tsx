@@ -66,8 +66,8 @@ interface PayslipRecord {
 }
 
 const formatPKR = (amount: number) => {
-  if (!amount && amount !== 0) return 'Rs 0';
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  if (!amount && amount !== 0) return '$0';
+  return '$' + Math.round(amount).toLocaleString('en-US');
 };
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -448,10 +448,10 @@ export default function MyPayslipsPage() {
               <div className="bg-red-50 rounded-xl p-4 border border-red-200">
                 <h4 className="font-semibold text-red-800 mb-3 text-sm">Deductions</h4>
                 <div className="space-y-2 text-sm">
-                  {selectedPayslip.tds > 0 && <div className="flex justify-between"><span className="text-slate-600">Income Tax (FBR)</span><span className="text-red-600">{formatPKR(selectedPayslip.tds)}</span></div>}
-                  {selectedPayslip.pf > 0 && <div className="flex justify-between"><span className="text-slate-600">Provident Fund</span><span className="text-red-600">{formatPKR(selectedPayslip.pf)}</span></div>}
-                  {selectedPayslip.esi > 0 && <div className="flex justify-between"><span className="text-slate-600">EOBI</span><span className="text-red-600">{formatPKR(selectedPayslip.esi)}</span></div>}
-                  {selectedPayslip.professionalTax > 0 && <div className="flex justify-between"><span className="text-slate-600">Prof. Tax</span><span className="text-red-600">{formatPKR(selectedPayslip.professionalTax)}</span></div>}
+                  {selectedPayslip.tds > 0 && <div className="flex justify-between"><span className="text-slate-600">Federal Income Tax</span><span className="text-red-600">{formatPKR(selectedPayslip.tds)}</span></div>}
+                  {selectedPayslip.pf > 0 && <div className="flex justify-between"><span className="text-slate-600">401(k)</span><span className="text-red-600">{formatPKR(selectedPayslip.pf)}</span></div>}
+                  {selectedPayslip.esi > 0 && <div className="flex justify-between"><span className="text-slate-600">Social Security</span><span className="text-red-600">{formatPKR(selectedPayslip.esi)}</span></div>}
+                  {selectedPayslip.professionalTax > 0 && <div className="flex justify-between"><span className="text-slate-600">State Tax</span><span className="text-red-600">{formatPKR(selectedPayslip.professionalTax)}</span></div>}
                   {selectedPayslip.lateDeduction > 0 && <div className="flex justify-between"><span className="text-slate-600">Late Deduction</span><span className="text-red-600">{formatPKR(selectedPayslip.lateDeduction)}</span></div>}
                   {selectedPayslip.absentDeduction > 0 && <div className="flex justify-between"><span className="text-slate-600">Absent Deduction <span className="text-[10px] text-slate-400">({selectedPayslip.absentDays}d{selectedPayslip.halfDays > 0 ? ` incl. ${selectedPayslip.halfDays} half` : ''})</span></span><span className="text-red-600">{formatPKR(selectedPayslip.absentDeduction)}</span></div>}
                   {selectedPayslip.otherDeductions > 0 && <div className="flex justify-between"><span className="text-slate-600">Other Deductions</span><span className="text-red-600">{formatPKR(selectedPayslip.otherDeductions)}</span></div>}

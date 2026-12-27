@@ -1,4 +1,4 @@
-/** Pakistan FBR income tax slabs (annual income basis). */
+/** US federal income tax brackets (annual income basis). */
 
 export type TaxSlabRow = {
   minIncome: number;
@@ -19,17 +19,17 @@ export type TaxSlabPreset = {
   taxRate: number;
 };
 
-/** Official FBR progressive slabs — salaried persons, tax year 2026-2027 (annual taxable income). */
-export const PAKISTAN_FBR_TAX_SLAB_PRESET: TaxSlabPreset[] = [
-  { name: 'Tax Free (up to 6L)', minIncome: 0, maxIncome: 600_000, fixedTax: 0, taxRate: 0 },
-  { name: '1% Slab (6L–12L)', minIncome: 600_000, maxIncome: 1_200_000, fixedTax: 0, taxRate: 1 },
-  { name: '11% Slab (12L–22L)', minIncome: 1_200_000, maxIncome: 2_200_000, fixedTax: 6_000, taxRate: 11 },
-  { name: '20% Slab (22L–32L)', minIncome: 2_200_000, maxIncome: 3_200_000, fixedTax: 116_000, taxRate: 20 },
-  { name: '25% Slab (32L–41L)', minIncome: 3_200_000, maxIncome: 4_100_000, fixedTax: 316_000, taxRate: 25 },
-  { name: '29% Slab (41L–56L)', minIncome: 4_100_000, maxIncome: 5_600_000, fixedTax: 541_000, taxRate: 29 },
-  { name: '32% Slab (56L–70L)', minIncome: 5_600_000, maxIncome: 7_000_000, fixedTax: 976_000, taxRate: 32 },
-  { name: '35% Slab (above 70L)', minIncome: 7_000_000, maxIncome: null, fixedTax: 1_424_000, taxRate: 35 },
+/** US federal income tax brackets for tax year 2026, single filer (annual taxable income). */
+export const US_FEDERAL_TAX_SLAB_PRESET: TaxSlabPreset[] = [
+  { name: '10% Bracket', minIncome: 0, maxIncome: 11_925, fixedTax: 0, taxRate: 10 },
+  { name: '12% Bracket', minIncome: 11_925, maxIncome: 48_475, fixedTax: 1_193, taxRate: 12 },
+  { name: '22% Bracket', minIncome: 48_475, maxIncome: 103_350, fixedTax: 5_579, taxRate: 22 },
+  { name: '24% Bracket', minIncome: 103_350, maxIncome: 197_300, fixedTax: 17_651, taxRate: 24 },
+  { name: '32% Bracket', minIncome: 197_300, maxIncome: 250_525, fixedTax: 40_199, taxRate: 32 },
+  { name: '35% Bracket', minIncome: 250_525, maxIncome: 626_350, fixedTax: 57_231, taxRate: 35 },
+  { name: '37% Bracket', minIncome: 626_350, maxIncome: null, fixedTax: 188_770, taxRate: 37 },
 ];
+
 
 export function payrollMonthValue(year: number, month: number) {
   return year * 12 + month;

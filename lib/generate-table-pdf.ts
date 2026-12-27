@@ -174,7 +174,7 @@ export function generateTableDocumentPdf(input: TableDocumentInput): Promise<Buf
       y += 8;
     });
 
-    const footer = input.footer || `Generated ${new Date().toLocaleString('en-PK')}`;
+    const footer = input.footer || `Generated ${new Date().toLocaleString('en-US')}`;
     doc.font('Helvetica').fontSize(7).fillColor(C.light).text(footer, margin, pageH - margin - 8, {
       width: contentW,
       align: 'center',

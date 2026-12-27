@@ -53,8 +53,8 @@ interface EmployeeOption {
 }
 
 const formatPKR = (amount: number) => {
-  if (!amount && amount !== 0) return 'Rs 0';
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  if (!amount && amount !== 0) return '$0';
+  return '$' + Math.round(amount).toLocaleString('en-US');
 };
 
 const headerSelectClass =
@@ -258,7 +258,7 @@ export default function TaxSlipsPage() {
               <p className="text-teal-100 text-sm mt-0.5">
                 {hrView
                   ? 'View and download employee tax certificates'
-                  : 'Download your released tax slips for FBR return'}
+                  : 'Download your released tax slips for your IRS return'}
               </p>
             </div>
           </div>

@@ -111,35 +111,35 @@ export async function GET(
     <div class="column">
       <h3>Earnings</h3>
       <table>
-        <tr><td>Basic Salary</td><td>Rs ${Math.round(payroll.basicSalary).toLocaleString('en-PK')}</td></tr>
-        <tr><td>HRA</td><td>Rs ${Math.round(payroll.hra).toLocaleString('en-PK')}</td></tr>
-        <tr><td>DA</td><td>Rs ${Math.round(payroll.da).toLocaleString('en-PK')}</td></tr>
-        <tr><td>Transport Allowance</td><td>Rs ${Math.round(payroll.ta).toLocaleString('en-PK')}</td></tr>
-        <tr><td>Medical Allowance</td><td>Rs ${Math.round(payroll.medicalAllowance).toLocaleString('en-PK')}</td></tr>
-        <tr><td>Other Allowances</td><td>Rs ${Math.round(payroll.otherAllowances).toLocaleString('en-PK')}</td></tr>
-        ${payroll.overtime > 0 ? `<tr><td>Overtime</td><td>Rs ${Math.round(payroll.overtime).toLocaleString('en-PK')}</td></tr>` : ''}
-        ${payroll.bonus > 0 ? `<tr><td>Bonus</td><td>Rs ${Math.round(payroll.bonus).toLocaleString('en-PK')}</td></tr>` : ''}
-        <tr class="total-row"><td><strong>Gross Earnings</strong></td><td><strong>Rs ${Math.round(payroll.grossEarnings).toLocaleString('en-PK')}</strong></td></tr>
+        <tr><td>Basic Salary</td><td>$${Math.round(payroll.basicSalary).toLocaleString('en-US')}</td></tr>
+        <tr><td>HRA</td><td>$${Math.round(payroll.hra).toLocaleString('en-US')}</td></tr>
+        <tr><td>DA</td><td>$${Math.round(payroll.da).toLocaleString('en-US')}</td></tr>
+        <tr><td>Transport Allowance</td><td>$${Math.round(payroll.ta).toLocaleString('en-US')}</td></tr>
+        <tr><td>Medical Allowance</td><td>$${Math.round(payroll.medicalAllowance).toLocaleString('en-US')}</td></tr>
+        <tr><td>Other Allowances</td><td>$${Math.round(payroll.otherAllowances).toLocaleString('en-US')}</td></tr>
+        ${payroll.overtime > 0 ? `<tr><td>Overtime</td><td>$${Math.round(payroll.overtime).toLocaleString('en-US')}</td></tr>` : ''}
+        ${payroll.bonus > 0 ? `<tr><td>Bonus</td><td>$${Math.round(payroll.bonus).toLocaleString('en-US')}</td></tr>` : ''}
+        <tr class="total-row"><td><strong>Gross Earnings</strong></td><td><strong>$${Math.round(payroll.grossEarnings).toLocaleString('en-US')}</strong></td></tr>
       </table>
     </div>
     <div class="column">
       <h3>Deductions</h3>
       <table>
-        ${payroll.tds > 0 ? `<tr><td>Income Tax (FBR)</td><td>Rs ${Math.round(payroll.tds).toLocaleString('en-PK')}</td></tr>` : ''}
-        ${payroll.pf > 0 ? `<tr><td>Provident Fund</td><td>Rs ${Math.round(payroll.pf).toLocaleString('en-PK')}</td></tr>` : ''}
-        ${payroll.esi > 0 ? `<tr><td>EOBI</td><td>Rs ${Math.round(payroll.esi).toLocaleString('en-PK')}</td></tr>` : ''}
-        ${payroll.professionalTax > 0 ? `<tr><td>Professional Tax</td><td>Rs ${Math.round(payroll.professionalTax).toLocaleString('en-PK')}</td></tr>` : ''}
-        ${payroll.lateDeduction > 0 ? `<tr><td>Late Deduction</td><td>Rs ${Math.round(payroll.lateDeduction).toLocaleString('en-PK')}</td></tr>` : ''}
-        ${payroll.otherDeductions > 0 ? `<tr><td>Absent Deduction</td><td>Rs ${Math.round(payroll.otherDeductions).toLocaleString('en-PK')}</td></tr>` : ''}
-        ${payroll.manualDeductions && payroll.manualDeductions.length > 0 ? payroll.manualDeductions.map((d: { label: string; amount: number; reason?: string | null }) => `<tr><td>${d.label}${d.reason ? ` <small style="color:#999">(${d.reason})</small>` : ''}</td><td>Rs ${Math.round(d.amount).toLocaleString('en-PK')}</td></tr>`).join('') : ''}
-        <tr class="total-row"><td><strong>Total Deductions</strong></td><td><strong>Rs ${Math.round(payroll.totalDeductions).toLocaleString('en-PK')}</strong></td></tr>
+        ${payroll.tds > 0 ? `<tr><td>Federal Income Tax</td><td>$${Math.round(payroll.tds).toLocaleString('en-US')}</td></tr>` : ''}
+        ${payroll.pf > 0 ? `<tr><td>401(k)</td><td>$${Math.round(payroll.pf).toLocaleString('en-US')}</td></tr>` : ''}
+        ${payroll.esi > 0 ? `<tr><td>Social Security</td><td>$${Math.round(payroll.esi).toLocaleString('en-US')}</td></tr>` : ''}
+        ${payroll.professionalTax > 0 ? `<tr><td>State Tax</td><td>$${Math.round(payroll.professionalTax).toLocaleString('en-US')}</td></tr>` : ''}
+        ${payroll.lateDeduction > 0 ? `<tr><td>Late Deduction</td><td>$${Math.round(payroll.lateDeduction).toLocaleString('en-US')}</td></tr>` : ''}
+        ${payroll.otherDeductions > 0 ? `<tr><td>Absent Deduction</td><td>$${Math.round(payroll.otherDeductions).toLocaleString('en-US')}</td></tr>` : ''}
+        ${payroll.manualDeductions && payroll.manualDeductions.length > 0 ? payroll.manualDeductions.map((d: { label: string; amount: number; reason?: string | null }) => `<tr><td>${d.label}${d.reason ? ` <small style="color:#999">(${d.reason})</small>` : ''}</td><td>$${Math.round(d.amount).toLocaleString('en-US')}</td></tr>`).join('') : ''}
+        <tr class="total-row"><td><strong>Total Deductions</strong></td><td><strong>$${Math.round(payroll.totalDeductions).toLocaleString('en-US')}</strong></td></tr>
       </table>
     </div>
   </div>
   
   <div class="net-pay">
     <p>Net Pay</p>
-    <h2>Rs ${Math.round(payroll.netSalary).toLocaleString('en-PK')}</h2>
+    <h2>$${Math.round(payroll.netSalary).toLocaleString('en-US')}</h2>
   </div>
   
   <div class="footer">

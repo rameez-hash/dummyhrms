@@ -9,11 +9,11 @@ const MONTH_NAMES = [
 
 const COMPANY = {
   name: 'BMD Digital.',
-  phone: '0339-4222555',
+  phone: '+1 (212) 555-0100',
   email: 'info@bmddigital.com',
   website: 'Bmddigital.com',
   address:
-    'The Hive, 3rd Floor NASTP Building, Main Shahrah-e-Faisal Rd, Faisal Cantonment, Karachi Sindh',
+    '350 Fifth Avenue, New York, NY 10118',
 };
 
 const C = {
@@ -50,14 +50,14 @@ const TABLE_HEADER_H = 20;
 const TABLE_COLS = [
   { label: 'No', w: 26, align: 'left' as const },
   { label: 'Employee Name', w: 98, align: 'left' as const },
-  { label: 'CNIC', w: 72, align: 'left' as const },
+  { label: 'SSN', w: 72, align: 'left' as const },
   { label: 'Account Number', w: 78, align: 'left' as const },
   { label: 'Amount', w: 62, align: 'right' as const },
   { label: 'Bank', w: CONTENT_W - 26 - 98 - 72 - 78 - 62, align: 'left' as const },
 ];
 
 function formatAmount(amount: number) {
-  return Math.round(amount).toLocaleString('en-PK');
+  return '$' + Math.round(amount).toLocaleString('en-US');
 }
 
 function formatLetterDate(d = new Date()) {
@@ -186,7 +186,7 @@ function drawTotalRow(doc: PDFKit.PDFDocument, y: number, total: number): number
   doc.rect(MARGIN, y, CONTENT_W, rowH).fill(C.fill).stroke(C.border);
   doc.font('Helvetica-Bold').fontSize(8.5).fillColor(C.black).text('Total', MARGIN + 4, y + 7, { width: 120 });
   doc.font('Helvetica-Bold').fontSize(9).fillColor(C.black).text(
-    `Rs.${formatAmount(total)}`,
+    `${formatAmount(total)}`,
     MARGIN,
     y + 6,
     { width: CONTENT_W - 8, align: 'right' }
@@ -279,7 +279,7 @@ export function generateBankDisbursementPdf(
     y += 18;
 
     doc.text(
-      `We request you to kindly disburse the salaries of our employees as per the details mentioned below, for the month of ${monthName} ${year}. The total amount to be credited is Rs.${formatAmount(total)} and the details are as follows:`,
+      `We request you to kindly disburse the salaries of our employees as per the details mentioned below, for the month of ${monthName} ${year}. The total amount to be credited is ${formatAmount(total)} and the details are as follows:`,
       MARGIN,
       y,
       { width: CONTENT_W, align: 'justify', lineGap: 2 }

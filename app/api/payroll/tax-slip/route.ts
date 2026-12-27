@@ -59,7 +59,7 @@ function getLogoBase64(): string {
   }
 }
 
-const formatPKR = (amount: number) => 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+const formatPKR = (amount: number) => '$' + Math.round(amount).toLocaleString('en-US');
 
 function generateTaxSlipHTML(input: TaxSlipPdfInput, logoBase64: string) {
   const { employee, financialYear, periodLabel, certNo, months } = input;
@@ -143,11 +143,11 @@ function generateTaxSlipHTML(input: TaxSlipPdfInput, logoBase64: string) {
         <div><label>Employee Code</label><span>${employee.employeeCode || '—'}</span></div>
         <div><label>Department</label><span>${employee.department?.name || '—'}</span></div>
         <div><label>Designation</label><span>${employee.designation || '—'}</span></div>
-        <div><label>CNIC / NTN</label><span>${formatCnic(employee.panNumber, '—')}</span></div>
+        <div><label>SSN</label><span>${formatCnic(employee.panNumber, '—')}</span></div>
         <div><label>Certificate No.</label><span>${certNo}</span></div>
       </div>
       <p style="font-size:10px;color:#475569;margin-bottom:8px;">
-        This certificate confirms income tax (TDS) and other salary deductions withheld for the period below, for use in annual income tax return filing with FBR.
+        This certificate confirms income tax (TDS) and other salary deductions withheld for the period below, for use in annual income tax return filing with the IRS.
       </p>
       <table>
         <thead>
@@ -303,7 +303,7 @@ export async function GET(request: NextRequest) {
     }
 
     const parsed = parseFinancialYear(financialYear)!;
-    const periodLabel = `July ${parsed.startYear} – June ${parsed.endYear}`;
+    const periodLabel = `January ${parsed.startYear} – December ${parsed.endYear}`;
     const viewPerm = await checkPermission(user!.userId, user!.role, 'payroll', 'view');
     const isSelfOnly = !viewPerm.allowed || viewPerm.scope === 'SELF';
     const period = parseMonthYearParams(

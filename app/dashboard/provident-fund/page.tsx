@@ -41,7 +41,7 @@ interface EmployeeBalance {
 const monthNames = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 function formatPKR(amount: number): string {
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  return '$' + Math.round(amount).toLocaleString('en-US');
 }
 
 export default function ProvidentFundPage() {
@@ -114,7 +114,7 @@ export default function ProvidentFundPage() {
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl font-bold">Provident Fund</h1>
+              <h1 className="text-2xl font-bold">401(k)</h1>
               <p className="text-teal-100 text-sm mt-0.5">Employee & Company PF contributions tracking</p>
             </div>
           </div>
@@ -365,7 +365,7 @@ export default function ProvidentFundPage() {
             <div className="text-sm text-blue-800">
               <p className="font-semibold mb-1">How PF Works</p>
               <p className="text-xs leading-relaxed text-blue-700">
-                Provident Fund is calculated at 12% of basic salary. Both the employee and the company contribute equally.
+                401(k) is calculated at 12% of basic salary. Both the employee and the company contribute equally.
                 Employee&apos;s share is deducted from salary, while the company&apos;s share is an additional cost borne by the employer.
                 PF contributions are automatically recorded when payroll is generated.
               </p>

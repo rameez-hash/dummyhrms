@@ -1,6 +1,6 @@
 import { generateTableDocumentPdf, type PdfSummaryStat, type PdfTableColumn } from '@/lib/generate-table-pdf';
 
-const formatPKR = (amount: number) => 'Rs ' + Math.round(amount || 0).toLocaleString('en-PK');
+const formatPKR = (amount: number) => '$' + Math.round(amount || 0).toLocaleString('en-US');
 
 function buildReport(
   reportType: string,

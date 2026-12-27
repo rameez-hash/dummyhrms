@@ -5,7 +5,7 @@ import prisma from '@/lib/prisma';
 import { authenticate } from '@/lib/middleware';
 import { checkPermission } from '@/lib/permissions';
 import { logActivity, ActivityActions, ActivityModules } from '@/lib/activity-logger';
-import { PAKISTAN_FBR_TAX_SLAB_PRESET } from '@/lib/tax-slabs';
+import { US_FEDERAL_TAX_SLAB_PRESET } from '@/lib/tax-slabs';
 
 // POST /api/tax-slabs/load-preset
 // body: { year, effectiveFromMonth, effectiveFromYear, deactivatePrevious?: boolean }
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     }
 
     let created = 0;
-    for (const slab of PAKISTAN_FBR_TAX_SLAB_PRESET) {
+    for (const slab of US_FEDERAL_TAX_SLAB_PRESET) {
       await prisma.taxSlab.create({
         data: {
           name: slab.name,
@@ -57,14 +57,14 @@ export async function POST(request: NextRequest) {
       userId: user!.userId,
       action: ActivityActions.TAX_SLAB_CREATE,
       module: ActivityModules.TAX_SLAB,
-      description: `Loaded FBR tax preset (${created} slabs) effective ${effectiveFromMonth}/${effectiveFromYear}`,
+      description: `Loaded US federal tax preset (${created} brackets) effective ${effectiveFromMonth}/${effectiveFromYear}`,
       request,
     });
 
     return NextResponse.json({
       success: true,
       created,
-      message: `Loaded ${created} FBR tax slabs effective from ${effectiveFromMonth}/${effectiveFromYear}. Payroll from that month onward will use these rates.`,
+      message: `Loaded ${created} US federal tax brackets effective from ${effectiveFromMonth}/${effectiveFromYear}. Payroll from that month onward will use these rates.`,
     });
   } catch (err) {
     console.error('Load tax preset error:', err);

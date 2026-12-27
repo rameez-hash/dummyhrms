@@ -1,34 +1,57 @@
 import { format, parseISO, differenceInMinutes, differenceInHours, startOfDay, endOfDay, startOfMonth, endOfMonth } from 'date-fns';
 
-// ── Pakistan Standard Time (PKT = UTC+5) helpers ──
-// Shift times (e.g., "08:00") are in PKT. On Vercel (UTC), JavaScript Date local
-// methods (getHours, setHours, etc.) use UTC, which causes wrong late/early
-// calculations. These helpers ensure all shift-related logic uses PKT explicitly.
-const PKT_OFFSET_HOURS = -5;
-const PKT_OFFSET_MS = PKT_OFFSET_HOURS * 60 * 60 * 1000;
-const PKT_TZ = '-05:00';
+const US_TZ = 'America/New_York';
 
-/** Get YYYY-MM-DD string in PKT from a UTC Date */
+function zonedParts(date: Date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: US_TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const read = (type: string) => Number(parts.find((part) => part.type === type)?.value || 0);
+  return {
+    year: read('year'),
+    month: read('month'),
+    day: read('day'),
+    hour: read('hour'),
+    minute: read('minute'),
+    second: read('second'),
+  };
+}
+
+/** Get YYYY-MM-DD string in America/New_York from a UTC Date */
 export function getDateStringPKT(date: Date): string {
-  const pkt = new Date(date.getTime() + PKT_OFFSET_MS);
-  return pkt.toISOString().slice(0, 10);
+  const parts = zonedParts(date);
+  return `${parts.year}-${String(parts.month).padStart(2, '0')}-${String(parts.day).padStart(2, '0')}`;
 }
 
-/** Get hours (0-23) in PKT from a Date */
+/** Get hours (0-23) in America/New_York from a Date */
 function getHoursPKT(date: Date): number {
-  const pkt = new Date(date.getTime() + PKT_OFFSET_MS);
-  return pkt.getUTCHours();
+  return zonedParts(date).hour;
 }
 
-/** Get minutes (0-59) in PKT from a Date */
+/** Get minutes (0-59) in America/New_York from a Date */
 function getMinutesPKT(date: Date): number {
-  const pkt = new Date(date.getTime() + PKT_OFFSET_MS);
-  return pkt.getUTCMinutes();
+  return zonedParts(date).minute;
 }
 
-/** Create a UTC Date from a PKT date string + time string (e.g., "2025-07-14" + "08:00") */
+/** Create a UTC Date from a New York date string + time string (e.g., "2026-07-14" + "08:00") */
 export function createDateFromPKT(dateStr: string, timeStr: string): Date {
-  return new Date(`${dateStr}T${timeStr}:00${PKT_TZ}`);
+  const [year, month, day] = dateStr.split('-').map(Number);
+  const [hour, minute] = timeStr.split(':').map(Number);
+  let utc = Date.UTC(year, month - 1, day, hour, minute, 0);
+  for (let i = 0; i < 3; i++) {
+    const parts = zonedParts(new Date(utc));
+    const wanted = Date.UTC(year, month - 1, day, hour, minute, 0);
+    const actual = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+    utc += wanted - actual;
+  }
+  return new Date(utc);
 }
 
 /**
@@ -314,38 +337,21 @@ export function calculateNetSalary(grossSalary: number, totalDeductions: number)
 }
 
 export function calculateTax(monthlyIncome: number, taxSlabs: Array<{ minIncome: number; maxIncome: number | null; fixedTax?: number; taxRate: number }>): number {
-  // Convert monthly income to annual for tax calculation
-  // Pakistan tax slabs are based on annual income
+  // Convert monthly income to annual for US federal tax calculation
   const annualIncome = monthlyIncome * 12;
-  
-  // Pakistan Income Tax Slabs 2026-27 (salaried persons, annual taxable income):
-  // Up to 600,000 → 0%
-  // 600,001 - 1,200,000 → 1% of amount exceeding 600,000
-  // 1,200,001 - 2,200,000 → Rs 6,000 + 11% of amount exceeding 1,200,000
-  // 2,200,001 - 3,200,000 → Rs 116,000 + 20% of amount exceeding 2,200,000
-  // 3,200,001 - 4,100,000 → Rs 316,000 + 25% of amount exceeding 3,200,000
-  // 4,100,001 - 5,600,000 → Rs 541,000 + 29% of amount exceeding 4,100,000
-  // 5,600,001 - 7,000,000 → Rs 976,000 + 32% of amount exceeding 5,600,000
-  // Above 7,000,000 → Rs 1,424,000 + 35% of amount exceeding 7,000,000
-  
+
   // Find the applicable slab (sort descending by minIncome, find first where income > minIncome)
   const sortedSlabs = [...taxSlabs].sort((a, b) => b.minIncome - a.minIncome);
   const applicableSlab = sortedSlabs.find(slab => annualIncome > slab.minIncome);
-  
+
   if (!applicableSlab || applicableSlab.taxRate === 0) {
-    return 0; // No tax if below minimum threshold or 0% slab
+    return 0;
   }
-  
-  // Pakistan Tax Formula: Fixed Amount + (Rate% × Amount exceeding slab minimum)
+
   const exceedingAmount = annualIncome - applicableSlab.minIncome;
   const fixedTax = applicableSlab.fixedTax || 0;
   const variableTax = exceedingAmount * (applicableSlab.taxRate / 100);
-  let totalAnnualTax = fixedTax + variableTax;
-  
-  // Apply 9% surcharge if income exceeds Rs. 10 million (1 crore)
-  if (annualIncome > 10000000) {
-    totalAnnualTax = totalAnnualTax * 1.09;
-  }
+  const totalAnnualTax = fixedTax + variableTax;
 
   // Convert annual tax back to monthly
   const monthlyTax = totalAnnualTax / 12;
@@ -468,36 +474,36 @@ export function getPaginationParams(searchParams: URLSearchParams): { page: numb
   return { page, limit, skip };
 }
 
-/** Digits only from CNIC/NIC input */
+/** Digits only from SSN input */
 export function normalizeCnic(value: string | null | undefined): string {
   if (!value) return '';
   return value.replace(/\D/g, '');
 }
 
-/** Pakistan CNIC display: XXXXX-XXXXXXX-X when 13 digits; otherwise trimmed text */
+/** US SSN display: XXX-XX-XXXX when 9 digits; otherwise trimmed text */
 export function formatCnic(value: string | null | undefined, fallback = '-'): string {
   if (!value || !String(value).trim()) return fallback;
   const digits = normalizeCnic(value);
-  if (digits.length === 13) {
-    return `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
+  if (digits.length === 9) {
+    return `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}`;
   }
   return String(value).trim();
 }
 
-/** Format CNIC while typing in input fields */
+/** Format SSN while typing in input fields */
 export function formatCnicInput(value: string): string {
-  const digits = normalizeCnic(value).slice(0, 13);
-  if (digits.length <= 5) return digits;
-  if (digits.length <= 12) return `${digits.slice(0, 5)}-${digits.slice(5)}`;
-  return `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
+  const digits = normalizeCnic(value).slice(0, 9);
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 5) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  return `${digits.slice(0, 3)}-${digits.slice(3, 5)}-${digits.slice(5)}`;
 }
 
-/** Normalise panNumber/CNIC for database save */
+/** Normalise SSN for database save */
 export function sanitizePanNumber(value: unknown): string | null {
   if (value === undefined || value === null) return null;
   const trimmed = String(value).trim();
   if (!trimmed) return null;
   const digits = normalizeCnic(trimmed);
-  if (digits.length === 13) return formatCnic(digits, trimmed);
+  if (digits.length === 9) return formatCnic(digits, trimmed);
   return trimmed;
 }

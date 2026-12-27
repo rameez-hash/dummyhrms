@@ -1,10 +1,10 @@
 import prisma from '@/lib/prisma';
 
 export const DEFAULT_OFFICE_ADDRESS =
-  'NASTP Karachi, Main Shahrah-e-Faisal, Faisal Cantonment, Karachi, Pakistan';
+  '350 Fifth Avenue, New York, NY 10118';
 
-export const DEFAULT_OFFICE_LAT = 24.8863;
-export const DEFAULT_OFFICE_LNG = 67.1606;
+export const DEFAULT_OFFICE_LAT = 40.7128;
+export const DEFAULT_OFFICE_LNG = -74.006;
 export const DEFAULT_OFFICE_RADIUS = 200;
 
 export async function getGeofenceSettings() {

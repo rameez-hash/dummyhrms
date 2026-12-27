@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
 
     const fyFilter = payrollFinancialYearFilter(financialYear);
     if (!fyFilter) {
-      return NextResponse.json({ error: 'Invalid financial year (use e.g. 2025-2026)' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid tax year (use e.g. 2026)' }, { status: 400 });
     }
 
     const where: Record<string, unknown> = {
@@ -182,7 +182,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       success: true,
       financialYear,
-      periodLabel: period?.label ?? `July ${parsed.startYear} – June ${parsed.endYear}`,
+      periodLabel: period?.label ?? `January ${parsed.startYear} – December ${parsed.endYear}`,
       data,
       summary: {
         employees: data.length,

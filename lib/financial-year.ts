@@ -1,26 +1,31 @@
-/** Pakistan financial year: July (startYear) → June (endYear), e.g. 2025-2026 */
+/** US tax year: January → December, e.g. 2026 */
 
 export function getCurrentFinancialYear(date = new Date()): string {
-  const m = date.getMonth() + 1;
-  const y = date.getFullYear();
-  if (m >= 7) return `${y}-${y + 1}`;
-  return `${y - 1}-${y}`;
+  return String(date.getFullYear());
 }
 
 export function parseFinancialYear(fy: string): { startYear: number; endYear: number } | null {
+  const single = fy.match(/^(\d{4})$/);
+  if (single) {
+    const year = parseInt(single[1], 10);
+    return { startYear: year, endYear: year };
+  }
   const match = fy.match(/^(\d{4})-(\d{4})$/);
   if (!match) return null;
   const startYear = parseInt(match[1], 10);
   const endYear = parseInt(match[2], 10);
-  if (endYear !== startYear + 1) return null;
+  if (endYear !== startYear && endYear !== startYear + 1) return null;
   return { startYear, endYear };
 }
 
-/** Prisma where clause for payroll records in a financial year */
+/** Prisma where clause for payroll records in a US tax year */
 export function payrollFinancialYearFilter(fy: string) {
   const parsed = parseFinancialYear(fy);
   if (!parsed) return null;
   const { startYear, endYear } = parsed;
+  if (startYear === endYear) {
+    return { year: startYear };
+  }
   return {
     OR: [
       { year: startYear, month: { gte: 7 } },
@@ -30,13 +35,11 @@ export function payrollFinancialYearFilter(fy: string) {
 }
 
 export function financialYearOptions(count = 6): { value: string; label: string }[] {
-  const current = getCurrentFinancialYear();
-  const start = parseInt(current.split('-')[0], 10);
+  const current = parseInt(getCurrentFinancialYear(), 10);
   const options: { value: string; label: string }[] = [];
   for (let i = 0; i < count; i++) {
-    const y = start - i;
-    const fy = `${y}-${y + 1}`;
-    options.push({ value: fy, label: `FY ${fy} (Jul ${y} – Jun ${y + 1})` });
+    const year = current - i;
+    options.push({ value: String(year), label: `Tax Year ${year}` });
   }
   return options;
 }
@@ -66,70 +69,64 @@ export function isMonthYearInRange(
   return val >= monthYearValue(from.month, from.year) && val <= monthYearValue(to.month, to.year);
 }
 
-/** Default tax certificate period within FY: July → March */
+/** Default tax certificate period within a US tax year: January → December */
 export function defaultTaxCertPeriod(fy: string): { from: MonthYear; to: MonthYear; label: string } | null {
   const parsed = parseFinancialYear(fy);
   if (!parsed) return null;
-  const from = { month: 7, year: parsed.startYear };
-  const to = { month: 3, year: parsed.endYear };
+  const from = { month: 1, year: parsed.startYear };
+  const to = { month: 12, year: parsed.endYear };
   return {
     from,
     to,
-    label: `July ${parsed.startYear} – March ${parsed.endYear}`,
+    label: `January ${parsed.startYear} – December ${parsed.endYear}`,
   };
 }
 
 export type TaxPeriodPreset = 'Q1' | 'Q2' | 'Q3' | 'Q4' | 'FULL_FY' | 'JUL_MAR';
 
 export const TAX_PERIOD_PRESETS: { id: TaxPeriodPreset; label: string; hint: string }[] = [
-  { id: 'Q1', label: 'Q1', hint: 'Jul – Sep' },
-  { id: 'Q2', label: 'Q2', hint: 'Oct – Dec' },
-  { id: 'Q3', label: 'Q3', hint: 'Jan – Mar' },
-  { id: 'Q4', label: 'Q4', hint: 'Apr – Jun' },
-  { id: 'JUL_MAR', label: 'Jul – Mar', hint: '9 months' },
-  { id: 'FULL_FY', label: 'Full FY', hint: '12 months' },
+  { id: 'Q1', label: 'Q1', hint: 'Jan – Mar' },
+  { id: 'Q2', label: 'Q2', hint: 'Apr – Jun' },
+  { id: 'Q3', label: 'Q3', hint: 'Jul – Sep' },
+  { id: 'Q4', label: 'Q4', hint: 'Oct – Dec' },
+  { id: 'FULL_FY', label: 'Full Year', hint: '12 months' },
 ];
 
-/** Pakistan FY quarters: Q1 Jul–Sep … Q4 Apr–Jun */
+/** US calendar-year quarters: Q1 Jan–Mar … Q4 Oct–Dec */
 export function taxPeriodForPreset(
   fy: string,
   preset: TaxPeriodPreset
 ): { from: MonthYear; to: MonthYear; label: string } | null {
   const parsed = parseFinancialYear(fy);
   if (!parsed) return null;
-  const { startYear, endYear } = parsed;
+  const year = parsed.startYear;
 
   switch (preset) {
     case 'Q1':
       return {
-        from: { month: 7, year: startYear },
-        to: { month: 9, year: startYear },
-        label: `Q1 · July ${startYear} – September ${startYear}`,
+        from: { month: 1, year },
+        to: { month: 3, year },
+        label: `Q1 · January ${year} – March ${year}`,
       };
     case 'Q2':
       return {
-        from: { month: 10, year: startYear },
-        to: { month: 12, year: startYear },
-        label: `Q2 · October ${startYear} – December ${startYear}`,
+        from: { month: 4, year },
+        to: { month: 6, year },
+        label: `Q2 · April ${year} – June ${year}`,
       };
     case 'Q3':
       return {
-        from: { month: 1, year: endYear },
-        to: { month: 3, year: endYear },
-        label: `Q3 · January ${endYear} – March ${endYear}`,
+        from: { month: 7, year },
+        to: { month: 9, year },
+        label: `Q3 · July ${year} – September ${year}`,
       };
     case 'Q4':
       return {
-        from: { month: 4, year: endYear },
-        to: { month: 6, year: endYear },
-        label: `Q4 · April ${endYear} – June ${endYear}`,
+        from: { month: 10, year },
+        to: { month: 12, year },
+        label: `Q4 · October ${year} – December ${year}`,
       };
     case 'FULL_FY':
-      return {
-        from: { month: 7, year: startYear },
-        to: { month: 6, year: endYear },
-        label: `Full FY · July ${startYear} – June ${endYear}`,
-      };
     case 'JUL_MAR':
       return defaultTaxCertPeriod(fy);
   }
@@ -199,7 +196,7 @@ export function parseMonthYearParams(
   };
 }
 
-/** Resolve period for bulk certificate actions (defaults to Jul–Mar when omitted). */
+/** Resolve period for bulk certificate actions (defaults to the full US tax year when omitted). */
 export function resolveTaxCertPeriod(
   fromMonth: string | null,
   fromYear: string | null,

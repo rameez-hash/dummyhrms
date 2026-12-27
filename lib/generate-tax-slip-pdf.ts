@@ -15,7 +15,7 @@ const C = {
   fill: '#f5f5f5',
 };
 
-const formatPKR = (amount: number) => 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+const formatPKR = (amount: number) => '$' + Math.round(amount).toLocaleString('en-US');
 
 function getLogoPath(): string | null {
   const logoPath = path.join(process.cwd(), 'public', 'logo-rename.png');
@@ -80,7 +80,7 @@ function renderTaxSlipPage(doc: PDFKit.PDFDocument, input: TaxSlipPdfInput, marg
     ['Employee Code', emp.employeeCode || '-'],
     ['Department', emp.department?.name || '-'],
     ['Designation', emp.designation || '-'],
-    ['CNIC / NTN', formatCnic(emp.panNumber)],
+    ['SSN', formatCnic(emp.panNumber)],
     ['Certificate No', input.certNo],
   ];
   const colW = contentW / 3;
@@ -150,7 +150,7 @@ function renderTaxSlipPage(doc: PDFKit.PDFDocument, input: TaxSlipPdfInput, marg
   );
   y += 32;
   doc.font('Helvetica').fontSize(7).fillColor(C.light).text(
-    `Date of joining: ${formatDate(emp.joiningDate)} · Generated ${new Date().toLocaleString('en-PK')}`,
+    `Date of joining: ${formatDate(emp.joiningDate)} · Generated ${new Date().toLocaleString('en-US')}`,
     margin,
     y,
     { width: contentW, align: 'center' }

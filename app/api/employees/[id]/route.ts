@@ -20,9 +20,8 @@ export async function GET(
     const { id } = await params;
 
     // Support lookup by UUID or employeeCode
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
     const employee = await prisma.employee.findFirst({
-      where: isUUID ? { id } : { employeeCode: id },
+      where: { OR: [{ id }, { employeeCode: id }] },
       include: {
         user: { select: { role: true, isActive: true, lastLogin: true, createdAt: true } },
         department: true,
@@ -123,9 +122,8 @@ export async function PUT(
     }
 
     // Get existing employee
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
     const existingEmployee = await prisma.employee.findFirst({
-      where: isUUID ? { id } : { employeeCode: id },
+      where: { OR: [{ id }, { employeeCode: id }] },
       include: { user: true },
     });
 
@@ -634,9 +632,8 @@ export async function DELETE(
 
     const { id } = await params;
 
-    const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
     const existingEmployee = await prisma.employee.findFirst({
-      where: isUUID ? { id } : { employeeCode: id },
+      where: { OR: [{ id }, { employeeCode: id }] },
       include: { user: true },
     });
 

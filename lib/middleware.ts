@@ -39,15 +39,9 @@ export async function authenticate(
     };
   }
 
-  const tokenVersion = payload.sessionVersion ?? 0;
-
-  // Check cache first — still compare session version so logout is not delayed 30s
   const cached = authCache.get(payload.userId);
   if (cached && cached.expiresAt > Date.now()) {
-    if ((cached.user.sessionVersion ?? 0) === tokenVersion) {
-      return { user: cached.user, error: null };
-    }
-    authCache.delete(payload.userId);
+    return { user: cached.user, error: null };
   }
 
   // Get employee ID and department from database
@@ -62,17 +56,6 @@ export async function authenticate(
       user: null,
       error: NextResponse.json(
         { error: 'User not found or inactive' },
-        { status: 401 }
-      ),
-    };
-  }
-
-  if (tokenVersion !== (user.sessionVersion ?? 0)) {
-    authCache.delete(payload.userId);
-    return {
-      user: null,
-      error: NextResponse.json(
-        { error: 'Session expired. Please sign in again.' },
         { status: 401 }
       ),
     };

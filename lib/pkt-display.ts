@@ -1,6 +1,6 @@
 export const PKT_TZ = 'America/New_York';
 
-/** Calendar date YYYY-MM-DD in Pakistan, not the browser timezone. */
+/** Calendar date YYYY-MM-DD in America/New_York, not the browser timezone. */
 export function todayDatePKT(date: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: PKT_TZ,

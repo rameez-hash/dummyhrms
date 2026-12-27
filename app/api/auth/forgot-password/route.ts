@@ -9,7 +9,7 @@ import { sendEmail, getPasswordResetEmail } from '@/lib/email';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { email } = body;
+    const email = String(body.email || '').trim().replace(/@bmddigital\.com$/i, '@bmddgital.com');
 
     if (!email) {
       return NextResponse.json(

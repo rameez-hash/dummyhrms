@@ -390,7 +390,7 @@ export async function GET(request: NextRequest) {
       success: true,
       financialYear,
       periodLabel: period.label,
-      fyLabel: `July ${parsed.startYear} – June ${parsed.endYear}`,
+      fyLabel: `January ${parsed.startYear} – December ${parsed.endYear}`,
       summary: {
         totalMonths: payrollRecords.length,
         pending,

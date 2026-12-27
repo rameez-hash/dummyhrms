@@ -17,7 +17,7 @@ const STATUS_LABEL: Record<string, string> = {
   CANCELLED: 'Cancelled',
 };
 
-const formatPKR = (amount: number) => 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+const formatPKR = (amount: number) => '$' + Math.round(amount).toLocaleString('en-US');
 
 // Print-friendly black & white palette
 const C = {
@@ -97,8 +97,8 @@ function lineHeight(item: LineItem) {
 
 function buildEarnings(payroll: PayslipPdfInput['payroll']): LineItem[] {
   const items: LineItem[] = [{ label: 'Basic Salary', amount: payroll.basicSalary }];
-  if (payroll.hra) items.push({ label: 'House Rent Allowance', amount: payroll.hra });
-  if (payroll.da) items.push({ label: 'Dearness Allowance', amount: payroll.da });
+  if (payroll.hra) items.push({ label: 'Housing Allowance', amount: payroll.hra });
+  if (payroll.da) items.push({ label: 'Cost of Living Allowance', amount: payroll.da });
   if (payroll.ta) items.push({ label: 'Transport Allowance', amount: payroll.ta });
   if (payroll.medicalAllowance) items.push({ label: 'Medical Allowance', amount: payroll.medicalAllowance });
   if (payroll.otherAllowances) items.push({ label: 'Other Allowances', amount: payroll.otherAllowances });
@@ -109,10 +109,10 @@ function buildEarnings(payroll: PayslipPdfInput['payroll']): LineItem[] {
 
 function buildDeductions(payroll: PayslipPdfInput['payroll'], lateDeductionDays?: number): LineItem[] {
   const items: LineItem[] = [];
-  if (payroll.tds) items.push({ label: 'Income Tax (FBR)', amount: payroll.tds });
-  if (payroll.pf) items.push({ label: 'Provident Fund', amount: payroll.pf });
-  if (payroll.esi) items.push({ label: 'EOBI', amount: payroll.esi });
-  if (payroll.professionalTax) items.push({ label: 'Professional Tax', amount: payroll.professionalTax });
+  if (payroll.tds) items.push({ label: 'Federal Income Tax', amount: payroll.tds });
+  if (payroll.pf) items.push({ label: '401(k)', amount: payroll.pf });
+  if (payroll.esi) items.push({ label: 'Social Security', amount: payroll.esi });
+  if (payroll.professionalTax) items.push({ label: 'State Tax', amount: payroll.professionalTax });
   if (payroll.otherDeductions) items.push({ label: 'Other Deductions', amount: payroll.otherDeductions });
 
   if (payroll.lateDeduction && payroll.lateDeduction > 0) {
@@ -254,7 +254,7 @@ function drawPayslipPage(doc: PDFKit.PDFDocument, input: PayslipPdfInput) {
     ['Department', emp.department?.name || '-'],
     ['Designation', emp.designation || '-'],
     ['Date of Joining', emp.joiningDate ? formatDate(emp.joiningDate) : '-'],
-    ['CNIC / NIC', formatCnic(emp.panNumber)],
+    ['SSN', formatCnic(emp.panNumber)],
   ] as const;
   const colW = CONTENT_W / 3;
   infoCols.forEach(([label, value], i) => {

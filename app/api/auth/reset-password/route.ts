@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
         password: hashedPassword,
         resetToken: null,
         resetTokenExp: null,
-        sessionVersion: { increment: 1 },
+        sessionVersion: 0,
         loginOtpHash: null,
         loginOtpExp: null,
       },

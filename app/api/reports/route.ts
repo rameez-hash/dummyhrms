@@ -582,7 +582,7 @@ function generateCSV(reportType: string, data: Record<string, unknown>): string 
 
 // ═══════════ PDF HTML GENERATOR ═══════════
 function generateReportHTML(reportType: string, data: Record<string, unknown>, startDate: string | null, endDate: string | null): string {
-  const formatCurrency = (amount: number) => 'Rs ' + Math.round(amount || 0).toLocaleString('en-PK');
+  const formatCurrency = (amount: number) => '$' + Math.round(amount || 0).toLocaleString('en-US');
   const formatDate = (date: string | Date) => (date instanceof Date ? date : new Date(date)).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   const d = data as Record<string, unknown>;
 

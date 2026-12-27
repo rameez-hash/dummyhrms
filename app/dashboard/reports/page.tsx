@@ -17,8 +17,8 @@ type ViewMode = 'summary' | 'details';
 interface Department { id: string; name: string; count: number }
 
 const formatPKR = (amount: number) => {
-  if (!amount && amount !== 0) return 'Rs 0';
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  if (!amount && amount !== 0) return '$0';
+  return '$' + Math.round(amount).toLocaleString('en-US');
 };
 
 const REPORT_TYPES: { id: ReportType; label: string; icon: React.ReactNode; color: string; desc: string }[] = [

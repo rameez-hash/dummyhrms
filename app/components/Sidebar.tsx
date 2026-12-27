@@ -167,7 +167,7 @@ const menuSections: MenuSection[] = [
         ),
       },
       {
-        name: 'Provident Fund',
+        name: '401(k)',
         href: '/dashboard/provident-fund',
         icon: (
           <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth={1.8} viewBox="0 0 24 24">

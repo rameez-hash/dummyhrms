@@ -31,8 +31,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Fetch all salaries for the employee in the financial year
-    const startDate = parseDateUTC(`${financialYear}-04-01`);
-    const endDate = parseDateUTC(`${parseInt(financialYear) + 1}-03-31`);
+    const startDate = parseDateUTC(`${financialYear}-01-01`);
+    const endDate = parseDateUTC(`${parseInt(financialYear, 10)}-12-31`);
 
     const salaries = await prisma.salary.findMany({
       where: {

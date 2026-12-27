@@ -241,7 +241,7 @@ export default function PromotionsPage() {
     new Date(d).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
 
   const formatCurrency = (n?: number) =>
-    n ? `Rs ${n.toLocaleString('en-PK')}` : '—';
+    n ? `$${n.toLocaleString('en-US')}` : '—';
 
   const showDesignationField = ['PROMOTION', 'DEMOTION', 'ROLE_CHANGE', 'PROMOTION_WITH_INCREMENT'].includes(form.type);
   const showSalaryField = ['INCREMENT', 'PROMOTION_WITH_INCREMENT'].includes(form.type);
@@ -419,7 +419,7 @@ export default function PromotionsPage() {
               {/* New Salary */}
               {showSalaryField && (
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-1.5">New Basic Salary (Rs) *</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1.5">New Basic Salary ($) *</label>
                   <Input
                     type="number"
                     value={form.newBasicSalary}

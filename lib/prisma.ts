@@ -10,6 +10,6 @@ export const prisma =
   globalForPrisma.prisma ??
   (createStaticPrisma(dummyUs as Record<string, unknown>) as unknown as PrismaClient);
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
+globalForPrisma.prisma = prisma;
 
 export default prisma;

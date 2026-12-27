@@ -64,7 +64,7 @@ export default function TaxPeriodSelector({ financialYear, value, onChange, comp
   return (
     <div className="space-y-3">
       <div>
-        <p className="text-xs font-medium text-slate-700 mb-2">Quick period (Pakistan FY)</p>
+        <p className="text-xs font-medium text-slate-700 mb-2">Quick period (US tax year)</p>
         <div className="flex flex-wrap gap-2">
           {TAX_PERIOD_PRESETS.map((p) => (
             <button
@@ -132,7 +132,7 @@ export default function TaxPeriodSelector({ financialYear, value, onChange, comp
 
 /** Reset period when financial year changes (call from parent useEffect). */
 export function defaultTaxPeriodForYear(fy: string): TaxPeriodValue | null {
-  const def = taxPeriodForPreset(fy, 'JUL_MAR');
+  const def = taxPeriodForPreset(fy, 'FULL_FY');
   if (!def) return null;
   return {
     fromMonth: def.from.month,

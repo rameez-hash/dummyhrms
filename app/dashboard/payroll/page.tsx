@@ -129,8 +129,8 @@ interface EmployeeSalary {
 }
 
 const formatPKR = (amount: number) => {
-  if (!amount && amount !== 0) return 'Rs 0';
-  return 'Rs ' + Math.round(amount).toLocaleString('en-PK');
+  if (!amount && amount !== 0) return '$0';
+  return '$' + Math.round(amount).toLocaleString('en-US');
 };
 
 const MONTHS = [
@@ -786,7 +786,7 @@ function PayrollPageContent() {
 
   // CSV Export
   const downloadCSV = () => {
-    const headers = ['Employee', 'Code', 'Department', 'Working Days', 'Present', 'Absent', 'Leave', 'Half Day', 'Late', 'Basic', 'HRA', 'DA', 'TA', 'Medical', 'Other Allow.', 'OT', 'Bonus', 'Gross', 'PF', 'ESI', 'Prof. Tax', 'Income Tax (FBR)', 'Late Ded.', 'Absent Ded.', 'Other Ded.', 'Manual Ded.', 'Total Ded.', 'Net Salary', 'Status'];
+    const headers = ['Employee', 'Code', 'Department', 'Working Days', 'Present', 'Absent', 'Leave', 'Half Day', 'Late', 'Basic', 'Housing', 'COLA', 'Transport', 'Medical', 'Other Allow.', 'OT', 'Bonus', 'Gross', '401(k)', 'Social Security', 'State Tax', 'Federal Income Tax', 'Late Ded.', 'Absent Ded.', 'Other Ded.', 'Manual Ded.', 'Total Ded.', 'Net Salary', 'Status'];
     const rows = records.map(r => [
       `${r.employee.firstName} ${r.employee.lastName}`, r.employee.employeeCode || '', r.employee.department?.name || '',
       r.workingDays, r.presentDays, r.absentDays, r.leaveDays, r.halfDays, r.lateDays,
@@ -1367,8 +1367,8 @@ function PayrollPageContent() {
               <li>• Salary components (Basic + Allowances)</li>
               <li>• Attendance-based absent deduction</li>
               <li>• Late arrival deductions</li>
-              <li>• Pakistan FBR income tax slabs</li>
-              <li>• PF & EOBI deductions</li>
+              <li>• US federal income tax brackets</li>
+              <li>• 401(k) and Social Security deductions</li>
             </ul>
           </Card>
         </>
@@ -1581,7 +1581,7 @@ function PayrollPageContent() {
                         </p>
                         <p className="text-xs text-slate-500">
                           {row.employee.employeeCode || '—'} · {row.employee.department?.name || '—'}
-                          {row.employee.panNumber && ` · CNIC/NTN: ${formatCnic(row.employee.panNumber, '')}`}
+                          {row.employee.panNumber && ` · SSN: ${formatCnic(row.employee.panNumber, '')}`}
                         </p>
                         <p className="text-xs text-slate-600 mt-1">
                           {row.monthCount} month(s) · Gross {formatPKR(row.totalGross)} · Other{' '}
@@ -1776,8 +1776,8 @@ function PayrollPageContent() {
                   <li>• Salary components (Basic + Allowances)</li>
                   <li>• Attendance-based absent deduction</li>
                   <li>• Late arrival deductions</li>
-                  <li>• Pakistan FBR income tax slabs</li>
-                  <li>• PF & EOBI deductions</li>
+                  <li>• US federal income tax brackets</li>
+                  <li>• 401(k) and Social Security deductions</li>
                 </ul>
               </div>
               <p className="text-xs text-slate-400 mb-4">Already generated records will be skipped.</p>
@@ -1842,10 +1842,10 @@ function PayrollPageContent() {
               <div className="bg-red-50 rounded-xl p-4 border border-red-200">
                 <h4 className="font-semibold text-red-800 mb-3 text-sm">Deductions</h4>
                 <div className="space-y-2 text-sm">
-                  {selectedRecord.tds > 0 && <div className="flex justify-between"><span className="text-slate-600">Income Tax (FBR)</span><span className="text-red-600">{formatPKR(selectedRecord.tds)}</span></div>}
-                  {selectedRecord.pf > 0 && <div className="flex justify-between"><span className="text-slate-600">Provident Fund</span><span className="text-red-600">{formatPKR(selectedRecord.pf)}</span></div>}
-                  {selectedRecord.esi > 0 && <div className="flex justify-between"><span className="text-slate-600">EOBI</span><span className="text-red-600">{formatPKR(selectedRecord.esi)}</span></div>}
-                  {selectedRecord.professionalTax > 0 && <div className="flex justify-between"><span className="text-slate-600">Prof. Tax</span><span className="text-red-600">{formatPKR(selectedRecord.professionalTax)}</span></div>}
+                  {selectedRecord.tds > 0 && <div className="flex justify-between"><span className="text-slate-600">Federal Income Tax</span><span className="text-red-600">{formatPKR(selectedRecord.tds)}</span></div>}
+                  {selectedRecord.pf > 0 && <div className="flex justify-between"><span className="text-slate-600">401(k)</span><span className="text-red-600">{formatPKR(selectedRecord.pf)}</span></div>}
+                  {selectedRecord.esi > 0 && <div className="flex justify-between"><span className="text-slate-600">Social Security</span><span className="text-red-600">{formatPKR(selectedRecord.esi)}</span></div>}
+                  {selectedRecord.professionalTax > 0 && <div className="flex justify-between"><span className="text-slate-600">State Tax</span><span className="text-red-600">{formatPKR(selectedRecord.professionalTax)}</span></div>}
                   {selectedRecord.lateDeduction > 0 && <div className="flex justify-between"><span className="text-slate-600">Late Deduction <span className="text-[10px] text-slate-400">({formatLateDeductionDetail(selectedRecord.lateDays, selectedRecord.lateDeductionDays)})</span></span><span className="text-red-600">{formatPKR(selectedRecord.lateDeduction)}</span></div>}
                   {selectedRecord.absentDeduction > 0 && <div className="flex justify-between"><span className="text-slate-600">Absent Deduction <span className="text-[10px] text-slate-400">({selectedRecord.absentDays}d{selectedRecord.halfDays > 0 ? ` incl. ${selectedRecord.halfDays} half` : ''})</span></span><span className="text-red-600">{formatPKR(selectedRecord.absentDeduction)}</span></div>}
                   {selectedRecord.otherDeductions > 0 && <div className="flex justify-between"><span className="text-slate-600">Other Deductions</span><span className="text-red-600">{formatPKR(selectedRecord.otherDeductions)}</span></div>}
@@ -1917,7 +1917,7 @@ function PayrollPageContent() {
               <h4 className="text-sm font-semibold mb-3">Add New Deduction</h4>
               <div className="grid grid-cols-2 gap-3">
                 <Input label="Label" value={newDeduction.label} onChange={(e) => setNewDeduction({ ...newDeduction, label: e.target.value })} placeholder="e.g., Loan EMI" />
-                <Input label="Amount (Rs)" type="number" value={newDeduction.amount} onChange={(e) => setNewDeduction({ ...newDeduction, amount: parseFloat(e.target.value) || 0 })} min={0} />
+                <Input label="Amount ($)" type="number" value={newDeduction.amount} onChange={(e) => setNewDeduction({ ...newDeduction, amount: parseFloat(e.target.value) || 0 })} min={0} />
               </div>
               <textarea value={newDeduction.reason} onChange={(e) => setNewDeduction({ ...newDeduction, reason: e.target.value })}
                 placeholder="Reason (optional)" rows={2}
@@ -1959,7 +1959,7 @@ function PayrollPageContent() {
             <div className="bg-emerald-50 rounded-xl p-4 border border-emerald-200">
               <div className="space-y-1.5 text-sm">
                 <div className="flex justify-between"><span>Gross Earnings</span><span className="font-medium">{formatPKR(editingRecord.grossEarnings)}</span></div>
-                <div className="flex justify-between"><span>Income Tax (FBR)</span><span className="text-red-600">-{formatPKR(editingRecord.tds || 0)}</span></div>
+                <div className="flex justify-between"><span>Federal Income Tax</span><span className="text-red-600">-{formatPKR(editingRecord.tds || 0)}</span></div>
                 <div className="flex justify-between"><span>Manual ({currentDeductions.length})</span><span className="text-red-600">-{formatPKR(currentDeductions.reduce((s, d) => s + d.amount, 0))}</span></div>
                 <div className="flex justify-between pt-2 border-t border-emerald-300 font-bold">
                   <span>Net Salary</span><span className="text-emerald-700">{formatPKR(editingRecord.netSalary)}</span>

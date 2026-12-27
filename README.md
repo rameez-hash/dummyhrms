@@ -2,7 +2,7 @@
 
 Static demo copy of the HRMS app. It does **not** connect to a database and does **not** use production data.
 
-Employee records, attendance, leave, payroll, and holidays are loaded from `data/dummy-us.json` (200 US employees + 1 admin).
+Employee records, a full 2026 year of attendance, leave, payroll, overtime, and holidays are loaded from `data/dummy-us.json` (200 US employees + 1 admin).
 
 ## Run
 
@@ -18,10 +18,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Role | Email | Password |
 |------|-------|----------|
-| Admin | admin@dummyhrms.com | admin123 |
-| HR | Use the HR manager email from the Employees list | admin123 |
+| Admin | admin@bmddgital.com | admin123 |
+| User | roger@bmddgital.com | roger123 |
 
-All dummy accounts use password `admin123`.
+`admin@bmddigital.com` and `roger@bmddigital.com` also sign in with the same passwords.
+
+After password, enter dummy verification code `123456`. This code stays the same.
 
 ## Notes
 
